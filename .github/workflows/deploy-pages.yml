@@ -4,8 +4,8 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Automatically re-sync live prices from thecannoliwalla.com.au every 6 hours
-    - cron: "15 */6 * * *"
+    # Automatically re-sync live prices from thecannoliwalla.com.au once a month (1st of month)
+    - cron: "0 2 1 * *"
   workflow_dispatch:
 
 permissions:
