@@ -1,0 +1,4024 @@
+{
+  "currency": "AUD",
+  "source": "live",
+  "fetchedAt": "2026-12-11T01:04:11.989Z",
+  "shopUrl": "https://www.thecannoliwalla.com.au/shop?format=json",
+  "products": {
+    "shrimisu": {
+      "productKey": "shrimisu",
+      "id": "6a4f32b6ca95063b039d8c68",
+      "title": "ShriMisu™",
+      "urlId": "shrikhand-cups",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/shrikhand-cups",
+      "flavours": [
+        {
+          "key": "og",
+          "label": "The OG"
+        },
+        {
+          "key": "mango",
+          "label": "Mango"
+        },
+        {
+          "key": "rose",
+          "label": "Rose"
+        },
+        {
+          "key": "pistachio",
+          "label": "Pistachio"
+        },
+        {
+          "key": "cookies_and_cream",
+          "label": "Cookies And Cream"
+        },
+        {
+          "key": "biscoff",
+          "label": "Biscoff"
+        },
+        {
+          "key": "cappuccino",
+          "label": "Cappuccino"
+        },
+        {
+          "key": "assorted",
+          "label": "Assorted"
+        },
+        {
+          "key": "vanilla",
+          "label": "Vanilla"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "SQ7900248",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0527456",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4845914",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0267066",
+          "priceCents": 1600,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1257022",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9023532",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8075549",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ5923487",
+          "priceCents": 1800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0559463",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8426856",
+          "priceCents": 700,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ0853558",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ3668264",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ0278617",
+          "priceCents": 1000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ8228335",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ0097092",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ6866670",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ7913292",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ2592806",
+          "priceCents": 1100,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ0822584",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ5026569",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ2811180",
+          "priceCents": 1400,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ8105738",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ3409669",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ9460200",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ4808372",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ6377585",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ9088347",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ9505866",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ1432926",
+          "priceCents": 1600,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ0959218",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ2278448",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ1816581",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ7611907",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ3786666",
+          "priceCents": 2800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ6171838",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ5513345",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ0173813",
+          "priceCents": 3200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ9760241",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ9290418",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ2555479",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4672409",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4845001",
+          "priceCents": 3600,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 8 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 8 Cups",
+          "formatKey": "cups",
+          "packSize": 8,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1402318",
+          "priceCents": 7000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 16 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 16 Cups",
+          "formatKey": "cups",
+          "packSize": 16,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7916538",
+          "priceCents": 1900,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4775063",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1107185",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2724809",
+          "priceCents": 2400,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0430991",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2985105",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1474252",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3279738",
+          "priceCents": 2500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0308762",
+          "priceCents": 2500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        }
+      ]
+    },
+    "nut_bars": {
+      "productKey": "nut_bars",
+      "id": "68423cce397acc7eac114c9e",
+      "title": "Nut bars (pack of 10)",
+      "urlId": "nut-bars",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/nut-bars",
+      "flavours": [
+        {
+          "key": "honey",
+          "label": "Honey"
+        },
+        {
+          "key": "chilli",
+          "label": "Chilli"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "SQ3086467",
+          "priceCents": 2639,
+          "attributes": {
+            "Size": "10",
+            "Flavour": "Honey"
+          },
+          "flavourKey": "honey",
+          "flavourLabel": "Honey",
+          "sizeLabel": "10",
+          "formatKey": "pack",
+          "packSize": 10,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7936508",
+          "priceCents": 2639,
+          "attributes": {
+            "Size": "10",
+            "Flavour": "Chilli"
+          },
+          "flavourKey": "chilli",
+          "flavourLabel": "Chilli",
+          "sizeLabel": "10",
+          "formatKey": "pack",
+          "packSize": 10,
+          "weightGrams": null
+        }
+      ]
+    },
+    "cannoli": {
+      "productKey": "cannoli",
+      "id": "66a05b1d5c2bb33e12472745",
+      "title": "Traditional Fried Cannolis",
+      "urlId": "traditional-fried-cannoli-shell",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/traditional-fried-cannoli-shell",
+      "flavours": [
+        {
+          "key": "og",
+          "label": "The OG (Traditional)"
+        },
+        {
+          "key": "rose",
+          "label": "Rose"
+        },
+        {
+          "key": "pistachio",
+          "label": "Pistachio"
+        },
+        {
+          "key": "coconut",
+          "label": "Coconut (Vegan)"
+        },
+        {
+          "key": "cookies_and_cream",
+          "label": "Cookies and Cream"
+        },
+        {
+          "key": "mango",
+          "label": "Mango"
+        },
+        {
+          "key": "biscoff",
+          "label": "Biscoff"
+        },
+        {
+          "key": "og_rajbhog",
+          "label": "The OG Rajbhog - Royal nutty"
+        },
+        {
+          "key": "mango_rajbhog",
+          "label": "Mango Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "rose_rajbhog",
+          "label": "Rose Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "cappuccino",
+          "label": "Cappuccino"
+        },
+        {
+          "key": "assorted",
+          "label": "Assorted"
+        },
+        {
+          "key": "vanilla",
+          "label": "Vanilla"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "SQ7635429",
+          "priceCents": 1681,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0422693",
+          "priceCents": 3788,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6199462",
+          "priceCents": 8530,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1858963",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3175618",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2051298",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7206479",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2913262",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7489705",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4121817",
+          "priceCents": 2102,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Coconut (Vegan)"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut (Vegan)",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1868054",
+          "priceCents": 4950,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Coconut (Vegan)"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut (Vegan)",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0024233",
+          "priceCents": 11691,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Coconut (Vegan)"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut (Vegan)",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4702930",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Cookies and Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies and Cream",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1180289",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Cookies and Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies and Cream",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6844845",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Cookies and Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies and Cream",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9901155",
+          "priceCents": 2050,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9813117",
+          "priceCents": 4420,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4898902",
+          "priceCents": 9690,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4653039",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9752112",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3678457",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7394078",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9584420",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ5775433",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7340190",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1866207",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6168845",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0097909",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0607145",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2749799",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3471150",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3509339",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0855367",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0095044",
+          "priceCents": 3694,
+          "attributes": {
+            "Size": "Box of 10",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Box of 10",
+          "formatKey": "box",
+          "packSize": 10,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8201598",
+          "priceCents": 7388,
+          "attributes": {
+            "Size": "Box of 20",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Box of 20",
+          "formatKey": "box",
+          "packSize": 20,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6815576",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9543875",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8469461",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        }
+      ]
+    },
+    "shrikhand_tub": {
+      "productKey": "shrikhand_tub",
+      "id": "669f488835d34a76dcc61285",
+      "title": "Shrikhand Tub",
+      "urlId": "product-1-229dl",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/product-1-229dl",
+      "flavours": [
+        {
+          "key": "og",
+          "label": "The OG (Traditional)"
+        },
+        {
+          "key": "rose",
+          "label": "Rose"
+        },
+        {
+          "key": "pistachio",
+          "label": "Pistachio"
+        },
+        {
+          "key": "mango",
+          "label": "Mango"
+        },
+        {
+          "key": "cookies_and_cream",
+          "label": "Cookies & Cream"
+        },
+        {
+          "key": "coconut",
+          "label": "Coconut"
+        },
+        {
+          "key": "og_rajbhog",
+          "label": "The OG Rajbhog - Royal nutty"
+        },
+        {
+          "key": "mango_rajbhog",
+          "label": "Mango Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "rose_rajbhog",
+          "label": "Rose Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "vanilla",
+          "label": "Vanilla"
+        },
+        {
+          "key": "biscoff",
+          "label": "Biscoff"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "Traditional250",
+          "priceCents": 912,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Traditional500",
+          "priceCents": 1607,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Traditional1",
+          "priceCents": 3114,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "Rose250",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Rose500",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Rose1",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "Pista250",
+          "priceCents": 1143,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Pista500",
+          "priceCents": 1955,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Pista1",
+          "priceCents": 3809,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ0504002",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ3491447",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4887100",
+          "priceCents": 3694,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ2411021",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Cookies & Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies & Cream",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ8519263",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Cookies & Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies & Cream",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ0556360",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Cookies & Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies & Cream",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "Vegan250",
+          "priceCents": 1259,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Coconut"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Vegan500",
+          "priceCents": 2187,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Coconut"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Vegan1",
+          "priceCents": 4277,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Coconut"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ2513486",
+          "priceCents": 1143,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ8851633",
+          "priceCents": 1955,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4595729",
+          "priceCents": 3809,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ8984117",
+          "priceCents": 1243,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ5346392",
+          "priceCents": 2055,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ5942605",
+          "priceCents": 4009,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ7118143",
+          "priceCents": 1243,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ0013511",
+          "priceCents": 2055,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4711588",
+          "priceCents": 3909,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ9099526",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ1451913",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ5683473",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ0456948",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ5132578",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4334496",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        }
+      ]
+    },
+    "platter": {
+      "productKey": "platter",
+      "id": "674fe1cb5d0c9101b3247722",
+      "title": "Shrikhand Platter",
+      "urlId": "shrikhand-platter",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/shrikhand-platter",
+      "flavours": [],
+      "variants": [
+        {
+          "sku": "SQ6962286",
+          "priceCents": 3097,
+          "attributes": {},
+          "flavourKey": null,
+          "flavourLabel": null,
+          "sizeLabel": null,
+          "formatKey": "platter",
+          "packSize": 1,
+          "weightGrams": null
+        }
+      ]
+    }
+  },
+  "productList": [
+    {
+      "productKey": "shrimisu",
+      "id": "6a4f32b6ca95063b039d8c68",
+      "title": "ShriMisu™",
+      "urlId": "shrikhand-cups",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/shrikhand-cups",
+      "flavours": [
+        {
+          "key": "og",
+          "label": "The OG"
+        },
+        {
+          "key": "mango",
+          "label": "Mango"
+        },
+        {
+          "key": "rose",
+          "label": "Rose"
+        },
+        {
+          "key": "pistachio",
+          "label": "Pistachio"
+        },
+        {
+          "key": "cookies_and_cream",
+          "label": "Cookies And Cream"
+        },
+        {
+          "key": "biscoff",
+          "label": "Biscoff"
+        },
+        {
+          "key": "cappuccino",
+          "label": "Cappuccino"
+        },
+        {
+          "key": "assorted",
+          "label": "Assorted"
+        },
+        {
+          "key": "vanilla",
+          "label": "Vanilla"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "SQ7900248",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0527456",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4845914",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0267066",
+          "priceCents": 1600,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1257022",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9023532",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8075549",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ5923487",
+          "priceCents": 1800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0559463",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 4 Cups",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Pack of 4 Cups",
+          "formatKey": "cups",
+          "packSize": 4,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8426856",
+          "priceCents": 700,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ0853558",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ3668264",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ0278617",
+          "priceCents": 1000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ8228335",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ0097092",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ6866670",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ7913292",
+          "priceCents": 800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Jar",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Small Jar",
+          "formatKey": "small_jar",
+          "packSize": 1,
+          "weightGrams": 110
+        },
+        {
+          "sku": "SQ2592806",
+          "priceCents": 1100,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ0822584",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ5026569",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ2811180",
+          "priceCents": 1400,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ8105738",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ3409669",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ9460200",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ4808372",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Medium Jar",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Medium Jar",
+          "formatKey": "medium_jar",
+          "packSize": 1,
+          "weightGrams": 220
+        },
+        {
+          "sku": "SQ6377585",
+          "priceCents": 1300,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ9088347",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ9505866",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ1432926",
+          "priceCents": 1600,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ0959218",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ2278448",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ1816581",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ7611907",
+          "priceCents": 1500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Small Tub",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Small Tub",
+          "formatKey": "small_tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ3786666",
+          "priceCents": 2800,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ6171838",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ5513345",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ0173813",
+          "priceCents": 3200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ9760241",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ9290418",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ2555479",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4672409",
+          "priceCents": 3000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Large Tub",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Large Tub",
+          "formatKey": "large_tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4845001",
+          "priceCents": 3600,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 8 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 8 Cups",
+          "formatKey": "cups",
+          "packSize": 8,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1402318",
+          "priceCents": 7000,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 16 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 16 Cups",
+          "formatKey": "cups",
+          "packSize": 16,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7916538",
+          "priceCents": 1900,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "The OG"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4775063",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1107185",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2724809",
+          "priceCents": 2400,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0430991",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Cookies And Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies And Cream",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2985105",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1474252",
+          "priceCents": 2200,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3279738",
+          "priceCents": 2500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0308762",
+          "priceCents": 2500,
+          "attributes": {
+            "ShriMisu™": "ShriMisu™",
+            "ShriMisu™ Size": "Pack of 6 Cups",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Pack of 6 Cups",
+          "formatKey": "cups",
+          "packSize": 6,
+          "weightGrams": null
+        }
+      ]
+    },
+    {
+      "productKey": "nut_bars",
+      "id": "68423cce397acc7eac114c9e",
+      "title": "Nut bars (pack of 10)",
+      "urlId": "nut-bars",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/nut-bars",
+      "flavours": [
+        {
+          "key": "honey",
+          "label": "Honey"
+        },
+        {
+          "key": "chilli",
+          "label": "Chilli"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "SQ3086467",
+          "priceCents": 2639,
+          "attributes": {
+            "Size": "10",
+            "Flavour": "Honey"
+          },
+          "flavourKey": "honey",
+          "flavourLabel": "Honey",
+          "sizeLabel": "10",
+          "formatKey": "pack",
+          "packSize": 10,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7936508",
+          "priceCents": 2639,
+          "attributes": {
+            "Size": "10",
+            "Flavour": "Chilli"
+          },
+          "flavourKey": "chilli",
+          "flavourLabel": "Chilli",
+          "sizeLabel": "10",
+          "formatKey": "pack",
+          "packSize": 10,
+          "weightGrams": null
+        }
+      ]
+    },
+    {
+      "productKey": "cannoli",
+      "id": "66a05b1d5c2bb33e12472745",
+      "title": "Traditional Fried Cannolis",
+      "urlId": "traditional-fried-cannoli-shell",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/traditional-fried-cannoli-shell",
+      "flavours": [
+        {
+          "key": "og",
+          "label": "The OG (Traditional)"
+        },
+        {
+          "key": "rose",
+          "label": "Rose"
+        },
+        {
+          "key": "pistachio",
+          "label": "Pistachio"
+        },
+        {
+          "key": "coconut",
+          "label": "Coconut (Vegan)"
+        },
+        {
+          "key": "cookies_and_cream",
+          "label": "Cookies and Cream"
+        },
+        {
+          "key": "mango",
+          "label": "Mango"
+        },
+        {
+          "key": "biscoff",
+          "label": "Biscoff"
+        },
+        {
+          "key": "og_rajbhog",
+          "label": "The OG Rajbhog - Royal nutty"
+        },
+        {
+          "key": "mango_rajbhog",
+          "label": "Mango Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "rose_rajbhog",
+          "label": "Rose Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "cappuccino",
+          "label": "Cappuccino"
+        },
+        {
+          "key": "assorted",
+          "label": "Assorted"
+        },
+        {
+          "key": "vanilla",
+          "label": "Vanilla"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "SQ7635429",
+          "priceCents": 1681,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0422693",
+          "priceCents": 3788,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6199462",
+          "priceCents": 8530,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1858963",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3175618",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2051298",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7206479",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2913262",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7489705",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4121817",
+          "priceCents": 2102,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Coconut (Vegan)"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut (Vegan)",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1868054",
+          "priceCents": 4950,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Coconut (Vegan)"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut (Vegan)",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0024233",
+          "priceCents": 11691,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Coconut (Vegan)"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut (Vegan)",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4702930",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Cookies and Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies and Cream",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1180289",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Cookies and Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies and Cream",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6844845",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Cookies and Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies and Cream",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9901155",
+          "priceCents": 2050,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9813117",
+          "priceCents": 4420,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4898902",
+          "priceCents": 9690,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ4653039",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9752112",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3678457",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7394078",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9584420",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ5775433",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ7340190",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ1866207",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6168845",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0097909",
+          "priceCents": 2208,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0607145",
+          "priceCents": 4526,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ2749799",
+          "priceCents": 10638,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3471150",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ3509339",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0855367",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Cappuccino"
+          },
+          "flavourKey": "cappuccino",
+          "flavourLabel": "Cappuccino",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ0095044",
+          "priceCents": 3694,
+          "attributes": {
+            "Size": "Box of 10",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Box of 10",
+          "formatKey": "box",
+          "packSize": 10,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8201598",
+          "priceCents": 7388,
+          "attributes": {
+            "Size": "Box of 20",
+            "Flavour": "Assorted"
+          },
+          "flavourKey": "assorted",
+          "flavourLabel": "Assorted",
+          "sizeLabel": "Box of 20",
+          "formatKey": "box",
+          "packSize": 20,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ6815576",
+          "priceCents": 1997,
+          "attributes": {
+            "Size": "Box of 6",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Box of 6",
+          "formatKey": "box",
+          "packSize": 6,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ9543875",
+          "priceCents": 4315,
+          "attributes": {
+            "Size": "Box of 15",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Box of 15",
+          "formatKey": "box",
+          "packSize": 15,
+          "weightGrams": null
+        },
+        {
+          "sku": "SQ8469461",
+          "priceCents": 9584,
+          "attributes": {
+            "Size": "Box of 35",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "Box of 35",
+          "formatKey": "box",
+          "packSize": 35,
+          "weightGrams": null
+        }
+      ]
+    },
+    {
+      "productKey": "shrikhand_tub",
+      "id": "669f488835d34a76dcc61285",
+      "title": "Shrikhand Tub",
+      "urlId": "product-1-229dl",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/product-1-229dl",
+      "flavours": [
+        {
+          "key": "og",
+          "label": "The OG (Traditional)"
+        },
+        {
+          "key": "rose",
+          "label": "Rose"
+        },
+        {
+          "key": "pistachio",
+          "label": "Pistachio"
+        },
+        {
+          "key": "mango",
+          "label": "Mango"
+        },
+        {
+          "key": "cookies_and_cream",
+          "label": "Cookies & Cream"
+        },
+        {
+          "key": "coconut",
+          "label": "Coconut"
+        },
+        {
+          "key": "og_rajbhog",
+          "label": "The OG Rajbhog - Royal nutty"
+        },
+        {
+          "key": "mango_rajbhog",
+          "label": "Mango Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "rose_rajbhog",
+          "label": "Rose Rajbhog - Royal Nutty"
+        },
+        {
+          "key": "vanilla",
+          "label": "Vanilla"
+        },
+        {
+          "key": "biscoff",
+          "label": "Biscoff"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "Traditional250",
+          "priceCents": 912,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Traditional500",
+          "priceCents": 1607,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Traditional1",
+          "priceCents": 3114,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "The OG (Traditional)"
+          },
+          "flavourKey": "og",
+          "flavourLabel": "The OG (Traditional)",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "Rose250",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Rose500",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Rose1",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Rose"
+          },
+          "flavourKey": "rose",
+          "flavourLabel": "Rose",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "Pista250",
+          "priceCents": 1143,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Pista500",
+          "priceCents": 1955,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Pista1",
+          "priceCents": 3809,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Pistachio"
+          },
+          "flavourKey": "pistachio",
+          "flavourLabel": "Pistachio",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ0504002",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ3491447",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4887100",
+          "priceCents": 3694,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Mango"
+          },
+          "flavourKey": "mango",
+          "flavourLabel": "Mango",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ2411021",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Cookies & Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies & Cream",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ8519263",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Cookies & Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies & Cream",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ0556360",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Cookies & Cream"
+          },
+          "flavourKey": "cookies_and_cream",
+          "flavourLabel": "Cookies & Cream",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "Vegan250",
+          "priceCents": 1259,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Coconut"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "Vegan500",
+          "priceCents": 2187,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Coconut"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "Vegan1",
+          "priceCents": 4277,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Coconut"
+          },
+          "flavourKey": "coconut",
+          "flavourLabel": "Coconut",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ2513486",
+          "priceCents": 1143,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ8851633",
+          "priceCents": 1955,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4595729",
+          "priceCents": 3809,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "The OG Rajbhog - Royal nutty"
+          },
+          "flavourKey": "og_rajbhog",
+          "flavourLabel": "The OG Rajbhog - Royal nutty",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ8984117",
+          "priceCents": 1243,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ5346392",
+          "priceCents": 2055,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ5942605",
+          "priceCents": 4009,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Mango Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "mango_rajbhog",
+          "flavourLabel": "Mango Rajbhog - Royal Nutty",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ7118143",
+          "priceCents": 1243,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ0013511",
+          "priceCents": 2055,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4711588",
+          "priceCents": 3909,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Rose Rajbhog - Royal Nutty"
+          },
+          "flavourKey": "rose_rajbhog",
+          "flavourLabel": "Rose Rajbhog - Royal Nutty",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ9099526",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ1451913",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ5683473",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Vanilla"
+          },
+          "flavourKey": "vanilla",
+          "flavourLabel": "Vanilla",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        },
+        {
+          "sku": "SQ0456948",
+          "priceCents": 1086,
+          "attributes": {
+            "Size": "250gm",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "250gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 250
+        },
+        {
+          "sku": "SQ5132578",
+          "priceCents": 1839,
+          "attributes": {
+            "Size": "500gm",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "500gm",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 500
+        },
+        {
+          "sku": "SQ4334496",
+          "priceCents": 3577,
+          "attributes": {
+            "Size": "1Kg",
+            "Flavour": "Biscoff"
+          },
+          "flavourKey": "biscoff",
+          "flavourLabel": "Biscoff",
+          "sizeLabel": "1Kg",
+          "formatKey": "tub",
+          "packSize": 1,
+          "weightGrams": 1000
+        }
+      ]
+    },
+    {
+      "productKey": "platter",
+      "id": "674fe1cb5d0c9101b3247722",
+      "title": "Shrikhand Platter",
+      "urlId": "shrikhand-platter",
+      "fullUrl": "https://www.thecannoliwalla.com.au/shop/p/shrikhand-platter",
+      "flavours": [],
+      "variants": [
+        {
+          "sku": "SQ6962286",
+          "priceCents": 3097,
+          "attributes": {},
+          "flavourKey": null,
+          "flavourLabel": null,
+          "sizeLabel": null,
+          "formatKey": "platter",
+          "packSize": 1,
+          "weightGrams": null
+        }
+      ]
+    }
+  ]
+}
