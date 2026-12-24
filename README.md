@@ -9,6 +9,7 @@ Instant, cent-accurate order calculator synced directly with `https://www.thecan
   - Enforces the **6-cannoli minimum order** warning across the order.
   - Handles **ShriMisu™** exact cup packs (`4`, `6`, `8`, `16`), jars, and tubs, **Shrikhand Tubs** (`250gm`, `500gm`, `1Kg`), **Nut Bars** (`Pack of 10`), and **Shrikhand Platter**.
 - **Mobile Paste-to-Quote Web App (PWA):** Add to your iPhone/Android home screen, paste any order, tweak items if needed, and tap **Copy Quote** or **Send on WhatsApp**.
+- **Private Kitchen Prep & Recipe Calculator:** Save quoted orders (with delivery dates) to your own private Google Sheet, bundle multiple orders into a **Plan-on-a-Page** (Shopping List, Base Prep, Flavor Mixing, Order Packing Split), edit saved orders in-place, and receive automated 3–4 day shopping nudges via Google Calendar + Email. Zero recipes or secrets ever touch this repo. See [docs/kitchen-prep-setup.md](docs/kitchen-prep-setup.md).
 - **WhatsApp Bot Webhook (`/api/whatsapp`):** Built-in webhook for both **Twilio WhatsApp Sandbox** (3-minute phone setup) and **Meta WhatsApp Cloud API**.
 
 ## Run Locally
