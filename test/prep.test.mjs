@@ -1,0 +1,453 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  SHRIMISU_FORMAT_WEIGHTS,
+  normalizeDateYmd,
+  normalizeOrderItemsForPrep,
+  parseBasesTable,
+  parseRecipesTable,
+  buildPrepPlan,
+  formatShoppingListText,
+} from '../lib/prep.mjs';
+
+const SAMPLE_BASES = [
+  {
+    base_key: 'chakka',
+    base_name: 'Chakka (Hung Yogurt)',
+    yield_qty: 300,
+    yield_unit: 'g',
+    ingredient_type: 'raw',
+    ingredient_key: 'Raw Yogurt',
+    qty: 900,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: 'Strain overnight 12h',
+  },
+];
+
+const SAMPLE_RECIPES = [
+  {
+    product_key: 'cannoli',
+    flavour_key: 'mango',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'base',
+    ingredient_key: 'chakka',
+    qty: 120,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: 'Pipe just before delivery',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'mango',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'raw',
+    ingredient_key: 'Mango Puree',
+    qty: 30,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'mango',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'raw',
+    ingredient_key: 'Cannoli Shells',
+    qty: 6,
+    unit: 'pcs',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'rose',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'base',
+    ingredient_key: 'chakka',
+    qty: 120,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'rose',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'raw',
+    ingredient_key: 'Rose Syrup',
+    qty: 60,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'rose',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'raw',
+    ingredient_key: 'Cannoli Shells',
+    qty: 6,
+    unit: 'pcs',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'pistachio',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'base',
+    ingredient_key: 'chakka',
+    qty: 120,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'pistachio',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'raw',
+    ingredient_key: 'Pistachios',
+    qty: 80,
+    unit: 'g',
+    buffer_pct: 0,
+    notes: '',
+  },
+  {
+    product_key: 'cannoli',
+    flavour_key: 'pistachio',
+    format_key: '',
+    yield_qty: 6,
+    yield_unit: 'pieces',
+    ingredient_type: 'raw',
+    ingredient_key: 'Cannoli Shells',
+    qty: 6,
+    unit: 'pcs',
+    buffer_pct: 0,
+    notes: '',
+  },
+];
+
+test('scales single order with shared base expansion (chakka <- raw yogurt) and splits all 4 sections', () => {
+  const orders = [
+    {
+      order_id: 'ord_1',
+      customer_name: 'Priya',
+      delivery_date: '2026-12-27',
+      status: 'pending',
+      notes: 'Pickup 2pm',
+      items: [
+        {
+          productKey: 'cannoli',
+          flavourKey: 'mango',
+          quantity: 10,
+          unitMode: 'pieces',
+          packSize: null,
+          weightGrams: null,
+          formatKey: null,
+        },
+      ],
+    },
+  ];
+
+  const plan = buildPrepPlan(orders, SAMPLE_RECIPES, SAMPLE_BASES, {});
+  assert.equal(plan.warnings.length, 0);
+  assert.equal(plan.header.orderCount, 1);
+
+  const mangoMix = plan.flavorMixing.find((m) => m.productKey === 'cannoli' && m.flavourKey === 'mango');
+  assert.ok(mangoMix);
+  assert.equal(mangoMix.totalQty, 10);
+  assert.equal(mangoMix.ingredients.find((i) => i.name === 'Chakka (Hung Yogurt)').qty, 200);
+  assert.equal(mangoMix.ingredients.find((i) => i.name === 'Mango Puree').qty, 50);
+  assert.equal(mangoMix.ingredients.find((i) => i.name === 'Cannoli Shells').qty, 10);
+
+  const chakkaPrep = plan.basePrep.find((b) => b.baseKey === 'chakka');
+  assert.ok(chakkaPrep);
+  assert.equal(chakkaPrep.totalQty, 200);
+  assert.equal(chakkaPrep.inputs.find((i) => i.name === 'Raw Yogurt').qty, 600);
+
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Raw Yogurt').qty, 600);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Mango Puree').qty, 50);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Cannoli Shells').qty, 10);
+
+  assert.equal(plan.orderSplits.length, 1);
+  assert.equal(plan.orderSplits[0].customerName, 'Priya');
+  assert.equal(plan.orderSplits[0].lines[0].qty, 10);
+});
+
+test('bundles multiple orders across flavors, merges shared bases, and preserves per-order split', () => {
+  const orders = [
+    {
+      order_id: 'ord_sarah',
+      customer_name: 'Sarah',
+      delivery_date: '2026-12-27',
+      status: 'pending',
+      items: [
+        { productKey: 'cannoli', flavourKey: 'mango', quantity: 5, unitMode: 'pieces' },
+        { productKey: 'cannoli', flavourKey: 'rose', quantity: 4, unitMode: 'pieces' },
+        { productKey: 'cannoli', flavourKey: 'pistachio', quantity: 3, unitMode: 'pieces' },
+      ],
+    },
+    {
+      order_id: 'ord_raj',
+      customer_name: 'Raj',
+      delivery_date: '2026-12-27',
+      status: 'pending',
+      items: [
+        { productKey: 'cannoli', flavourKey: 'mango', quantity: 3, unitMode: 'pieces' },
+        { productKey: 'cannoli', flavourKey: 'rose', quantity: 2, unitMode: 'pieces' },
+        { productKey: 'cannoli', flavourKey: 'pistachio', quantity: 3, unitMode: 'pieces' },
+      ],
+    },
+  ];
+
+  const plan = buildPrepPlan(orders, SAMPLE_RECIPES, SAMPLE_BASES, {});
+  assert.equal(plan.warnings.length, 0);
+  assert.equal(plan.header.orderCount, 2);
+
+  // Total 20 cannolis: 8 Mango, 6 Rose, 6 Pistachio
+  assert.equal(plan.flavorMixing.find((m) => m.flavourKey === 'mango').totalQty, 8);
+  assert.equal(plan.flavorMixing.find((m) => m.flavourKey === 'rose').totalQty, 6);
+  assert.equal(plan.flavorMixing.find((m) => m.flavourKey === 'pistachio').totalQty, 6);
+
+  // Chakka: (8 + 6 + 6) * 20g = 400g -> Raw Yogurt: 1200g
+  assert.equal(plan.basePrep.find((b) => b.baseKey === 'chakka').totalQty, 400);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Raw Yogurt').qty, 1200);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Cannoli Shells').qty, 20);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Mango Puree').qty, 40);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Rose Syrup').qty, 60);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Pistachios').qty, 80);
+
+  assert.equal(plan.orderSplits.length, 2);
+  assert.equal(plan.orderSplits[0].customerName, 'Sarah');
+  assert.equal(plan.orderSplits[1].customerName, 'Raj');
+});
+
+test('applies recipe and base buffer_pct consistently across mixing, basePrep, and shoppingList, and rounds <5g spices to 0.1g and pcs via Math.ceil', () => {
+  const bufferedRecipes = [
+    {
+      product_key: 'cannoli',
+      flavour_key: 'mango',
+      format_key: '',
+      yield_qty: 6,
+      yield_unit: 'pieces',
+      ingredient_type: 'base',
+      ingredient_key: 'chakka',
+      qty: 120,
+      unit: 'g',
+      buffer_pct: 10,
+    },
+    {
+      product_key: 'cannoli',
+      flavour_key: 'mango',
+      format_key: '',
+      yield_qty: 6,
+      yield_unit: 'pieces',
+      ingredient_type: 'raw',
+      ingredient_key: 'Saffron',
+      qty: 0.3,
+      unit: 'g',
+      buffer_pct: 10,
+    },
+    {
+      product_key: 'cannoli',
+      flavour_key: 'mango',
+      format_key: '',
+      yield_qty: 6,
+      yield_unit: 'pieces',
+      ingredient_type: 'raw',
+      ingredient_key: 'Cannoli Shells',
+      qty: 6,
+      unit: 'pcs',
+      buffer_pct: 10,
+    },
+  ];
+  const bufferedBases = [
+    {
+      base_key: 'chakka',
+      base_name: 'Chakka (Hung Yogurt)',
+      yield_qty: 300,
+      yield_unit: 'g',
+      ingredient_type: 'raw',
+      ingredient_key: 'Raw Yogurt',
+      qty: 900,
+      unit: 'g',
+      buffer_pct: 5,
+    },
+  ];
+
+  const orders = [
+    {
+      order_id: 'ord_buf',
+      customer_name: 'Asha',
+      delivery_date: '2026-12-27',
+      items: [{ productKey: 'cannoli', flavourKey: 'mango', quantity: 6, unitMode: 'pieces' }],
+    },
+  ];
+
+  const plan = buildPrepPlan(orders, bufferedRecipes, bufferedBases, {});
+  const mangoMix = plan.flavorMixing[0];
+  // 120 * 1.1 = 132g chakka in mixing AND basePrep
+  assert.equal(mangoMix.ingredients.find((i) => i.name === 'Chakka (Hung Yogurt)').qty, 132);
+  assert.equal(plan.basePrep[0].totalQty, 132);
+  // Raw Yogurt: (132 / 300) * 900 * 1.05 = 415.8 -> 416g
+  assert.equal(plan.basePrep[0].inputs[0].qty, 416);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Raw Yogurt').qty, 416);
+
+  // Saffron: 0.3 * 1.1 = 0.33 -> 0.3g (rounded to 0.1g since < 5g)
+  assert.equal(mangoMix.ingredients.find((i) => i.name === 'Saffron').qty, 0.3);
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Saffron').qty, 0.3);
+
+  // Cannoli Shells: 6 * 1.1 = 6.6 -> Math.ceil = 7 pcs on shopping list
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Cannoli Shells').qty, 7);
+});
+
+test('normalizes shrimisu jars/tubs with null weightGrams from formatKey and nut_bars pack defaults', () => {
+  assert.deepEqual(SHRIMISU_FORMAT_WEIGHTS, {
+    small_jar: 110,
+    medium_jar: 220,
+    small_tub: 250,
+    large_tub: 500,
+  });
+
+  const normalized = normalizeOrderItemsForPrep([
+    { productKey: 'shrimisu', flavourKey: 'mango', formatKey: 'small_jar', unitMode: 'unit', quantity: 2, weightGrams: null },
+    { productKey: 'shrimisu', flavourKey: null, formatKey: 'large_tub', unitMode: 'unit', quantity: 1, weightGrams: null },
+    { productKey: 'nut_bars', flavourKey: null, unitMode: 'pack', packSize: null, quantity: 2 },
+    { productKey: 'nut_bars', flavourKey: 'chilli', unitMode: 'unit', packSize: null, quantity: 1 },
+  ]);
+
+  assert.equal(normalized[0].weightGrams, 110);
+  assert.equal(normalized[0].demandQty, 220);
+  assert.equal(normalized[0].demandUnit, 'grams');
+
+  assert.equal(normalized[1].flavourKey, 'og');
+  assert.equal(normalized[1].weightGrams, 500);
+  assert.equal(normalized[1].demandQty, 500);
+  assert.equal(normalized[1].demandUnit, 'grams');
+
+  assert.equal(normalized[2].flavourKey, 'honey');
+  assert.equal(normalized[2].demandQty, 20);
+  assert.equal(normalized[2].demandUnit, 'pieces');
+
+  // non-'pieces' nut_bars defaults to pack of 10 (matching pricing.mjs)
+  assert.equal(normalized[3].demandQty, 10);
+  assert.equal(normalized[3].demandUnit, 'pieces');
+});
+
+test('fails loudly with warnings on missing recipe, assorted flavour, dangling base_key, conflicting yield rows, incompatible base units, and cyclic bases', () => {
+  const badBases = [
+    { base_key: 'cycle_a', base_name: 'Cycle A', yield_qty: 100, yield_unit: 'g', ingredient_type: 'base', ingredient_key: 'cycle_b', qty: 100, unit: 'g' },
+    { base_key: 'cycle_b', base_name: 'Cycle B', yield_qty: 100, yield_unit: 'g', ingredient_type: 'base', ingredient_key: 'cycle_a', qty: 100, unit: 'g' },
+    { base_key: 'conflict_base', base_name: 'Conflict Base', yield_qty: 300, yield_unit: 'g', ingredient_type: 'raw', ingredient_key: 'Milk', qty: 500, unit: 'ml' },
+    { base_key: 'conflict_base', base_name: 'Conflict Base', yield_qty: 400, yield_unit: 'g', ingredient_type: 'raw', ingredient_key: 'Sugar', qty: 50, unit: 'g' },
+  ];
+
+  const badRecipes = [
+    { product_key: 'cannoli', flavour_key: 'mango', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'base', ingredient_key: 'chaka_typo', qty: 120, unit: 'g' },
+    { product_key: 'cannoli', flavour_key: 'rose', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'base', ingredient_key: 'conflict_base', qty: 120, unit: 'ml' },
+    { product_key: 'cannoli', flavour_key: 'pistachio', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'base', ingredient_key: 'cycle_a', qty: 100, unit: 'g' },
+  ];
+
+  const orders = [
+    {
+      order_id: 'ord_err',
+      customer_name: 'Dev',
+      delivery_date: '2026-12-27',
+      items: [
+        { productKey: 'cannoli', flavourKey: 'biscoff', quantity: 6, unitMode: 'pieces' }, // missing recipe
+        { productKey: 'cannoli', flavourKey: 'assorted', quantity: 6, unitMode: 'pieces' }, // assorted
+        { productKey: 'cannoli', flavourKey: 'mango', quantity: 6, unitMode: 'pieces' }, // dangling base_key
+        { productKey: 'cannoli', flavourKey: 'rose', quantity: 6, unitMode: 'pieces' }, // incompatible unit ml vs g
+        { productKey: 'cannoli', flavourKey: 'pistachio', quantity: 6, unitMode: 'pieces' }, // cycle
+      ],
+    },
+  ];
+
+  const plan = buildPrepPlan(orders, badRecipes, badBases, {});
+  const messages = plan.warnings.map((w) => w.message.toLowerCase());
+  assert.ok(messages.some((m) => m.includes('conflict_base') && m.includes('conflict')));
+  assert.ok(messages.some((m) => m.includes('biscoff') && m.includes('missing recipe')));
+  assert.ok(messages.some((m) => m.includes('assorted')));
+  assert.ok(messages.some((m) => m.includes('chaka_typo')));
+  assert.ok(messages.some((m) => m.includes('incompatible unit')));
+  assert.ok(messages.some((m) => m.includes('cycle')));
+
+  // Ensure no NaN leaked into shopping list
+  for (const item of plan.shoppingList) {
+    assert.ok(Number.isFinite(item.qty), `Expected finite qty for ${item.name}`);
+  }
+});
+
+test('normalizes kg<->g and l<->ml before summing and keeps incompatible raw units separate', () => {
+  const recipes = [
+    { product_key: 'cannoli', flavour_key: 'mango', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'raw', ingredient_key: 'Raw Yogurt', qty: 0.5, unit: 'kg' },
+    { product_key: 'cannoli', flavour_key: 'mango', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'raw', ingredient_key: 'Lemon', qty: 100, unit: 'g' },
+    { product_key: 'cannoli', flavour_key: 'rose', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'raw', ingredient_key: 'Raw Yogurt', qty: 250, unit: 'g' },
+    { product_key: 'cannoli', flavour_key: 'rose', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'raw', ingredient_key: 'Lemon', qty: 2, unit: 'pcs' },
+  ];
+
+  const orders = [
+    {
+      order_id: 'ord_units',
+      customer_name: 'Meera',
+      delivery_date: '2026-12-27',
+      items: [
+        { productKey: 'cannoli', flavourKey: 'mango', quantity: 6, unitMode: 'pieces' },
+        { productKey: 'cannoli', flavourKey: 'rose', quantity: 6, unitMode: 'pieces' },
+      ],
+    },
+  ];
+
+  const plan = buildPrepPlan(orders, recipes, [], {});
+  const yogurt = plan.shoppingList.filter((s) => s.name === 'Raw Yogurt');
+  assert.equal(yogurt.length, 1);
+  assert.equal(yogurt[0].qty, 750);
+  assert.equal(yogurt[0].unit, 'g');
+
+  const lemons = plan.shoppingList.filter((s) => s.name === 'Lemon');
+  assert.equal(lemons.length, 2);
+});
+
+test('normalizeDateYmd handles ISO strings, local Date objects, and invalid values without UTC shift', () => {
+  assert.equal(normalizeDateYmd('2026-12-27'), '2026-12-27');
+  assert.equal(normalizeDateYmd('2026-12-27T00:00:00.000Z'), '2026-12-27');
+  assert.equal(normalizeDateYmd(new Date(2026, 11, 27, 0, 5, 0)), '2026-12-27');
+  assert.equal(normalizeDateYmd(''), null);
+  assert.equal(normalizeDateYmd('not-a-date'), null);
+});
+
+test('formatShoppingListText outputs clean copyable plain text with header, shopping list, and order summary', () => {
+  const orders = [
+    {
+      order_id: 'ord_1',
+      customer_name: 'Sarah',
+      delivery_date: '2026-12-27',
+      items: [{ productKey: 'cannoli', flavourKey: 'mango', quantity: 6, unitMode: 'pieces' }],
+    },
+  ];
+  const plan = buildPrepPlan(orders, SAMPLE_RECIPES, SAMPLE_BASES, {});
+  const text = formatShoppingListText(plan);
+  assert.ok(text.includes('SHOPPING LIST'));
+  assert.ok(text.includes('Raw Yogurt'));
+  assert.ok(text.includes('360 g'));
+  assert.ok(text.includes('Sarah'));
+});

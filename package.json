@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.mjs",
     "build:static": "node scripts/build-static.mjs",
-    "test": "node --test test/quoter.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=20"
