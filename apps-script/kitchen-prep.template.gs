@@ -155,8 +155,18 @@ function rotateAccessToken() {
   return { ok: true, token };
 }
 
-function readSheetObjects_(sheet) {
+function sanitizeSheetText_(val) {
+  const s = String(val || '');
+  if (!s) return '';
+  if (/^[=+\-@\t\r]/.test(s)) {
+    return "'" + s;
+  }
+  return s;
+}
+
+function readSheetObjects_(sheet, tz) {
   if (!sheet || sheet.getLastRow() < 2) return [];
+  const sheetTz = tz || SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone() || 'Australia/Melbourne';
   const values = sheet.getDataRange().getValues();
   const headers = values[0].map((h) => String(h || '').trim());
   const out = [];
@@ -168,7 +178,11 @@ function readSheetObjects_(sheet) {
       if (!headers[c]) continue;
       let val = row[c];
       if (headers[c] === 'delivery_date') {
-        val = normalizeDateYmd(val) || String(val || '').trim();
+        if (val instanceof Date || (val && typeof val.getTime === 'function')) {
+          val = Utilities.formatDate(val, sheetTz, 'yyyy-MM-dd');
+        } else {
+          val = normalizeDateYmd(val) || String(val || '').trim();
+        }
       }
       obj[headers[c]] = val;
     }
@@ -251,17 +265,17 @@ function doPost(e) {
             const updatedRow = [
               existingRow[0],
               existingRow[1],
-              customerName,
+              sanitizeSheetText_(customerName),
               deliveryDate,
               existingStatus,
               itemsJson,
-              itemsSummary,
-              rawText || existingRow[7] || '',
-              notes,
+              sanitizeSheetText_(itemsSummary),
+              sanitizeSheetText_(rawText || existingRow[7] || ''),
+              sanitizeSheetText_(notes),
               existingRow[9] || '',
             ];
             const range = ordersSheet.getRange(rowIdx, 1, 1, 10);
-            ordersSheet.getRange(rowIdx, 4, 1, 1).setNumberFormat('@');
+            range.setNumberFormat('@');
             range.setValues([updatedRow]);
             return jsonResponse_({ ok: true, orderId: String(existingRow[0]), updated: true });
           }
@@ -270,9 +284,21 @@ function doPost(e) {
           const rand = Utilities.getUuid().slice(0, 6);
           const orderId = `ord_${deliveryDate.replace(/-/g, '')}_${rand}`;
           const newRowIdx = ordersSheet.getLastRow() + 1;
-          ordersSheet.getRange(newRowIdx, 4, 1, 1).setNumberFormat('@');
-          ordersSheet.getRange(newRowIdx, 1, 1, 10).setValues([
-            [orderId, nowIso, customerName, deliveryDate, status, itemsJson, itemsSummary, rawText, notes, ''],
+          const newRange = ordersSheet.getRange(newRowIdx, 1, 1, 10);
+          newRange.setNumberFormat('@');
+          newRange.setValues([
+            [
+              orderId,
+              nowIso,
+              sanitizeSheetText_(customerName),
+              deliveryDate,
+              status,
+              itemsJson,
+              sanitizeSheetText_(itemsSummary),
+              sanitizeSheetText_(rawText),
+              sanitizeSheetText_(notes),
+              '',
+            ],
           ]);
           return jsonResponse_({ ok: true, orderId, created: true });
         }
@@ -322,7 +348,13 @@ function getTargetCalendar_(calendarId) {
   if (!id || id.toLowerCase() === 'primary') {
     return CalendarApp.getDefaultCalendar();
   }
-  return CalendarApp.getCalendarById(id) || CalendarApp.getDefaultCalendar();
+  const cal = CalendarApp.getCalendarById(id);
+  if (!cal) {
+    throw new Error(
+      `Invalid or inaccessible Settings.calendar_id "${id}". Check the Calendar ID and sharing permissions.`
+    );
+  }
+  return cal;
 }
 
 function runDailyShoppingNudge() {

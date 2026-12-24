@@ -451,3 +451,51 @@ test('formatShoppingListText outputs clean copyable plain text with header, shop
   assert.ok(text.includes('360 g'));
   assert.ok(text.includes('Sarah'));
 });
+
+test('normalizes kg recipe yield_unit to grams and warns on incompatible recipe yield_unit vs order demandUnit', () => {
+  const recipes = [
+    { product_key: 'shrikhand_tub', flavour_key: 'rose', yield_qty: 1, yield_unit: 'kg', ingredient_type: 'raw', ingredient_key: 'Chakka', qty: 800, unit: 'g' },
+    { product_key: 'shrikhand_tub', flavour_key: 'mango', yield_qty: 6, yield_unit: 'pieces', ingredient_type: 'raw', ingredient_key: 'Mango Puree', qty: 100, unit: 'g' },
+  ];
+  const orders = [
+    {
+      order_id: 'ord_kg',
+      customer_name: 'Ananya',
+      delivery_date: '2026-12-27',
+      items: [
+        { productKey: 'shrikhand_tub', flavourKey: 'rose', quantity: 1, unitMode: 'tub', weightGrams: 500 },
+        { productKey: 'shrikhand_tub', flavourKey: 'mango', quantity: 1, unitMode: 'tub', weightGrams: 500 },
+      ],
+    },
+  ];
+
+  const plan = buildPrepPlan(orders, recipes, [], {});
+  // 500g order against 1kg (1000g) recipe => 0.5x => 400g Chakka (NOT 400,000g!)
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Chakka').qty, 400);
+  // Mismatched pieces yield_unit against grams order => warning, excluded from totals
+  assert.ok(plan.warnings.some((w) => w.type === 'incompatible_unit' && w.message.toLowerCase().includes('mango')));
+  assert.equal(plan.shoppingList.find((s) => s.name === 'Mango Puree'), undefined);
+});
+
+test('shrimisu formatKey weight always overrides stale weightGrams after format switch', () => {
+  const normalized = normalizeOrderItemsForPrep([
+    { productKey: 'shrimisu', flavourKey: 'mango', formatKey: 'large_tub', unitMode: 'unit', quantity: 1, weightGrams: 110 },
+    { productKey: 'shrimisu', flavourKey: 'rose', formatKey: 'small_jar', unitMode: 'unit', quantity: 2, weightGrams: 1000 },
+  ]);
+  assert.equal(normalized[0].weightGrams, 500);
+  assert.equal(normalized[0].demandQty, 500);
+  assert.equal(normalized[1].weightGrams, 110);
+  assert.equal(normalized[1].demandQty, 220);
+});
+
+test('parseBasesTable detects single-field yield conflicts and adopts yield when first row leaves it blank', () => {
+  const { bases, warnings } = parseBasesTable([
+    { base_key: 'b1', base_name: 'Base 1', yield_qty: 300, yield_unit: 'g', ingredient_type: 'raw', ingredient_key: 'Milk', qty: 500, unit: 'ml' },
+    { base_key: 'b1', base_name: 'Base 1', yield_qty: 400, yield_unit: '', ingredient_type: 'raw', ingredient_key: 'Sugar', qty: 50, unit: 'g' },
+    { base_key: 'b2', base_name: 'Base 2', yield_qty: '', yield_unit: '', ingredient_type: 'raw', ingredient_key: 'Milk', qty: 500, unit: 'ml' },
+    { base_key: 'b2', base_name: 'Base 2', yield_qty: 250, yield_unit: 'g', ingredient_type: 'raw', ingredient_key: 'Sugar', qty: 50, unit: 'g' },
+  ]);
+  assert.ok(warnings.some((w) => w.includes('b1') && w.toLowerCase().includes('conflict')));
+  assert.equal(bases.get('b2').yieldQty, 250);
+  assert.equal(bases.get('b2').yieldUnit, 'g');
+});

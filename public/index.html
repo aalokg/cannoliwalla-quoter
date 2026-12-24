@@ -971,14 +971,17 @@
           item.formatKey = specVal.split(':')[1];
           item.unitMode = 'unit';
           item.packSize = null;
+          item.weightGrams = null;
         } else if (specVal.startsWith('cups:pack:')) {
           item.formatKey = 'cups';
           item.unitMode = 'pack';
           item.packSize = Number(specVal.split(':')[2]);
+          item.weightGrams = null;
         } else {
           item.formatKey = 'cups';
           item.unitMode = 'pieces';
           item.packSize = null;
+          item.weightGrams = null;
         }
       } else if (item.productKey === 'nut_bars') {
         if (specVal === 'pieces') {
@@ -1024,6 +1027,8 @@
           } else if (item.productKey === 'shrimisu') {
             item.formatKey = 'cups';
             item.unitMode = 'pieces';
+            item.packSize = null;
+            item.weightGrams = null;
             item.quantity = 4;
           } else {
             item.unitMode = item.productKey === 'nut_bars' ? 'pack' : 'unit';
@@ -1503,6 +1508,9 @@
               const client = createKitchenClient(loadKitchenConfig());
               await client.updateOrderStatus(ord.order_id, nextStatus);
               ord.status = nextStatus;
+              if (nextStatus === 'delivered' || nextStatus === 'cancelled') {
+                selectedOrderIds.delete(ord.order_id);
+              }
               showToast(`Marked ${ord.customer_name} as ${nextStatus}`);
               renderOrdersList();
               renderPlanOnAPage();

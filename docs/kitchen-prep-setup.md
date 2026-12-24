@@ -13,7 +13,8 @@ This 10-minute one-time setup keeps **100% of your recipes, base ratios, and cus
 
 ## Step 2: Install the Companion Script & Create the Tabs
 1. Inside your Google Sheet, click **Extensions → Apps Script**.
-2. Delete any starter code in `Code.gs`, then copy-paste the entire contents of `apps-script/kitchen-prep.gs` from this repo and click **Save** (floppy disk icon).
+2. In Apps Script, open **Project Settings** (gear icon on the left sidebar) and make sure **Time zone** matches your local timezone (e.g., `(GMT+10:00) Melbourne`) so the 11:00 AM shopping reminders fire at the right local hour.
+3. Delete any starter code in `Code.gs`, then copy-paste the entire contents of `apps-script/kitchen-prep.gs` from this repo and click **Save** (floppy disk icon).
 3. In the toolbar dropdown at the top, select **`setupTemplateSheets`** and click **Run**.
 4. Google will ask you to authorize the script to access **your own** Sheet, Calendar, and Email:
    - Click **Review Permissions** → pick your Google account → click **Advanced** → **Go to Untitled project (unsafe)** → **Allow**.

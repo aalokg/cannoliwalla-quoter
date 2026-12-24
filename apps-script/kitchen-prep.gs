@@ -191,7 +191,8 @@ function normalizeOrderItemsForPrep(items = []) {
         demandUnit = 'pieces';
       } else {
         unitMode = 'unit';
-        weightGrams = weightGrams || SHRIMISU_FORMAT_WEIGHTS[formatKey] || null;
+        // Format weight from catalog-core always takes precedence over stale weightGrams
+        weightGrams = SHRIMISU_FORMAT_WEIGHTS[formatKey] || weightGrams || null;
         if (weightGrams) {
           demandQty = quantity * weightGrams;
           demandUnit = 'grams';
@@ -247,28 +248,51 @@ function parseBasesTable(rows = []) {
 
     const yieldQty = parseOptionalNumber(row.yield_qty);
     const rawYieldUnit = String(row.yield_unit || '').trim();
-    const normYield = rawYieldUnit ? normalizeUnit(yieldQty || 1, rawYieldUnit) : null;
+    const normYield = yieldQty !== null ? normalizeUnit(yieldQty, rawYieldUnit || 'g') : null;
+    const normUnitOnly = rawYieldUnit ? normalizeUnit(1, rawYieldUnit).unit : null;
     const bufferPct = parseOptionalNumber(row.buffer_pct);
     const baseName = String(row.base_name || '').trim() || baseKey;
     const notes = String(row.notes || '').trim();
 
     if (!bases.has(baseKey)) {
-      const initYield = normalizeUnit(yieldQty || 0, rawYieldUnit || 'g');
+      const initYield = yieldQty !== null ? normalizeUnit(yieldQty, rawYieldUnit || 'g') : { qty: 0, unit: normUnitOnly || 'g' };
       bases.set(baseKey, {
         baseKey,
         baseName,
         yieldQty: initYield.qty,
         yieldUnit: initYield.unit,
+        hasYieldQty: yieldQty !== null,
+        hasYieldUnit: Boolean(rawYieldUnit),
         bufferPct,
         notes,
         ingredients: [],
       });
     } else {
       const existing = bases.get(baseKey);
-      if (yieldQty !== null && normYield && (Math.abs(normYield.qty - existing.yieldQty) > 1e-6 || normYield.unit !== existing.yieldUnit)) {
-        warnings.push(
-          `Base "${baseKey}" has conflicting yield_qty/yield_unit across rows (using ${existing.yieldQty} ${existing.yieldUnit}).`
-        );
+      if (yieldQty !== null) {
+        const effUnit = rawYieldUnit ? normYield.unit : existing.yieldUnit;
+        const effQty = rawYieldUnit ? normYield.qty : normalizeUnit(yieldQty, existing.yieldUnit).qty;
+        if (!existing.hasYieldQty) {
+          existing.yieldQty = effQty;
+          existing.hasYieldQty = true;
+          if (rawYieldUnit) {
+            existing.yieldUnit = effUnit;
+            existing.hasYieldUnit = true;
+          }
+        } else if (Math.abs(effQty - existing.yieldQty) > 1e-6 || effUnit !== existing.yieldUnit) {
+          warnings.push(
+            `Base "${baseKey}" has conflicting yield_qty/yield_unit across rows (using ${existing.yieldQty} ${existing.yieldUnit}).`
+          );
+        }
+      } else if (normUnitOnly) {
+        if (!existing.hasYieldUnit) {
+          existing.yieldUnit = normUnitOnly;
+          existing.hasYieldUnit = true;
+        } else if (normUnitOnly !== existing.yieldUnit) {
+          warnings.push(
+            `Base "${baseKey}" has conflicting yield_unit across rows (using ${existing.yieldUnit}).`
+          );
+        }
       }
       if (bufferPct !== null && existing.bufferPct !== null && Math.abs(bufferPct - existing.bufferPct) > 1e-6) {
         warnings.push(
@@ -299,6 +323,13 @@ function parseBasesTable(rows = []) {
   return { bases, warnings };
 }
 
+function normalizeRecipeYield(yieldQty, rawYieldUnit) {
+  const normUnit = normalizeYieldUnit(rawYieldUnit || 'pieces');
+  if (normUnit === 'kg') return { qty: yieldQty * 1000, unit: 'grams' };
+  if (normUnit === 'l') return { qty: yieldQty * 1000, unit: 'ml' };
+  return { qty: yieldQty, unit: normUnit };
+}
+
 function parseRecipesTable(rows = []) {
   const recipes = new Map();
   const warnings = [];
@@ -312,33 +343,51 @@ function parseRecipesTable(rows = []) {
 
     const yieldQty = parseOptionalNumber(row.yield_qty);
     const rawYieldUnit = String(row.yield_unit || '').trim();
-    const normYieldUnit = rawYieldUnit ? normalizeYieldUnit(rawYieldUnit) : null;
+    const normYield = yieldQty !== null ? normalizeRecipeYield(yieldQty, rawYieldUnit || 'pieces') : null;
+    const normYieldUnit = rawYieldUnit ? normalizeRecipeYield(1, rawYieldUnit).unit : null;
     const bufferPct = parseOptionalNumber(row.buffer_pct);
     const notes = String(row.notes || '').trim();
 
     if (!recipes.has(recipeId)) {
+      const initYield = yieldQty !== null ? normYield : { qty: 0, unit: normYieldUnit || 'pieces' };
       recipes.set(recipeId, {
         recipeId,
         productKey,
         flavourKey,
         formatKey,
-        yieldQty: yieldQty || 0,
-        yieldUnit: normYieldUnit || 'pieces',
+        yieldQty: initYield.qty,
+        yieldUnit: initYield.unit,
+        hasYieldQty: yieldQty !== null,
+        hasYieldUnit: Boolean(rawYieldUnit),
         bufferPct,
         notes,
         ingredients: [],
       });
     } else {
       const existing = recipes.get(recipeId);
-      if (yieldQty !== null && Math.abs(yieldQty - existing.yieldQty) > 1e-6) {
-        warnings.push(
-          `Recipe "${recipeId}" has conflicting yield_qty across rows (using ${existing.yieldQty}).`
-        );
-      }
-      if (normYieldUnit && normYieldUnit !== existing.yieldUnit) {
-        warnings.push(
-          `Recipe "${recipeId}" has conflicting yield_unit across rows (using ${existing.yieldUnit}).`
-        );
+      if (yieldQty !== null) {
+        const eff = rawYieldUnit ? normYield : normalizeRecipeYield(yieldQty, existing.yieldUnit);
+        if (!existing.hasYieldQty) {
+          existing.yieldQty = eff.qty;
+          existing.hasYieldQty = true;
+          if (rawYieldUnit) {
+            existing.yieldUnit = eff.unit;
+            existing.hasYieldUnit = true;
+          }
+        } else if (Math.abs(eff.qty - existing.yieldQty) > 1e-6 || eff.unit !== existing.yieldUnit) {
+          warnings.push(
+            `Recipe "${recipeId}" has conflicting yield_qty/yield_unit across rows (using ${existing.yieldQty} ${existing.yieldUnit}).`
+          );
+        }
+      } else if (normYieldUnit) {
+        if (!existing.hasYieldUnit) {
+          existing.yieldUnit = normYieldUnit;
+          existing.hasYieldUnit = true;
+        } else if (normYieldUnit !== existing.yieldUnit) {
+          warnings.push(
+            `Recipe "${recipeId}" has conflicting yield_unit across rows (using ${existing.yieldUnit}).`
+          );
+        }
       }
       if (bufferPct !== null && existing.bufferPct !== null && Math.abs(bufferPct - existing.bufferPct) > 1e-6) {
         warnings.push(
@@ -546,6 +595,13 @@ function buildPrepPlan(orders = [], recipeRows = [], baseRows = [], settings = {
       let effectiveDemand = item.demandQty;
       if (recipe.yieldUnit === 'unit' && item.demandUnit === 'grams') {
         effectiveDemand = item.quantity;
+      } else if (recipe.yieldUnit !== item.demandUnit) {
+        addWarning(
+          'incompatible_unit',
+          `${customerName}: Incompatible unit for ${lineLabel} — order is in "${item.demandUnit}" but recipe yield_unit is "${recipe.yieldUnit}". Excluded from totals.`,
+          { orderId, customerName }
+        );
+        continue;
       }
 
       const recipeBuffer = recipe.bufferPct !== null ? recipe.bufferPct : defaultBufferPct;
@@ -882,8 +938,18 @@ function rotateAccessToken() {
   return { ok: true, token };
 }
 
-function readSheetObjects_(sheet) {
+function sanitizeSheetText_(val) {
+  const s = String(val || '');
+  if (!s) return '';
+  if (/^[=+\-@\t\r]/.test(s)) {
+    return "'" + s;
+  }
+  return s;
+}
+
+function readSheetObjects_(sheet, tz) {
   if (!sheet || sheet.getLastRow() < 2) return [];
+  const sheetTz = tz || SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone() || 'Australia/Melbourne';
   const values = sheet.getDataRange().getValues();
   const headers = values[0].map((h) => String(h || '').trim());
   const out = [];
@@ -895,7 +961,11 @@ function readSheetObjects_(sheet) {
       if (!headers[c]) continue;
       let val = row[c];
       if (headers[c] === 'delivery_date') {
-        val = normalizeDateYmd(val) || String(val || '').trim();
+        if (val instanceof Date || (val && typeof val.getTime === 'function')) {
+          val = Utilities.formatDate(val, sheetTz, 'yyyy-MM-dd');
+        } else {
+          val = normalizeDateYmd(val) || String(val || '').trim();
+        }
       }
       obj[headers[c]] = val;
     }
@@ -978,17 +1048,17 @@ function doPost(e) {
             const updatedRow = [
               existingRow[0],
               existingRow[1],
-              customerName,
+              sanitizeSheetText_(customerName),
               deliveryDate,
               existingStatus,
               itemsJson,
-              itemsSummary,
-              rawText || existingRow[7] || '',
-              notes,
+              sanitizeSheetText_(itemsSummary),
+              sanitizeSheetText_(rawText || existingRow[7] || ''),
+              sanitizeSheetText_(notes),
               existingRow[9] || '',
             ];
             const range = ordersSheet.getRange(rowIdx, 1, 1, 10);
-            ordersSheet.getRange(rowIdx, 4, 1, 1).setNumberFormat('@');
+            range.setNumberFormat('@');
             range.setValues([updatedRow]);
             return jsonResponse_({ ok: true, orderId: String(existingRow[0]), updated: true });
           }
@@ -997,9 +1067,21 @@ function doPost(e) {
           const rand = Utilities.getUuid().slice(0, 6);
           const orderId = `ord_${deliveryDate.replace(/-/g, '')}_${rand}`;
           const newRowIdx = ordersSheet.getLastRow() + 1;
-          ordersSheet.getRange(newRowIdx, 4, 1, 1).setNumberFormat('@');
-          ordersSheet.getRange(newRowIdx, 1, 1, 10).setValues([
-            [orderId, nowIso, customerName, deliveryDate, status, itemsJson, itemsSummary, rawText, notes, ''],
+          const newRange = ordersSheet.getRange(newRowIdx, 1, 1, 10);
+          newRange.setNumberFormat('@');
+          newRange.setValues([
+            [
+              orderId,
+              nowIso,
+              sanitizeSheetText_(customerName),
+              deliveryDate,
+              status,
+              itemsJson,
+              sanitizeSheetText_(itemsSummary),
+              sanitizeSheetText_(rawText),
+              sanitizeSheetText_(notes),
+              '',
+            ],
           ]);
           return jsonResponse_({ ok: true, orderId, created: true });
         }
@@ -1049,7 +1131,13 @@ function getTargetCalendar_(calendarId) {
   if (!id || id.toLowerCase() === 'primary') {
     return CalendarApp.getDefaultCalendar();
   }
-  return CalendarApp.getCalendarById(id) || CalendarApp.getDefaultCalendar();
+  const cal = CalendarApp.getCalendarById(id);
+  if (!cal) {
+    throw new Error(
+      `Invalid or inaccessible Settings.calendar_id "${id}". Check the Calendar ID and sharing permissions.`
+    );
+  }
+  return cal;
 }
 
 function runDailyShoppingNudge() {
