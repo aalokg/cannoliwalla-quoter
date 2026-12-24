@@ -371,20 +371,275 @@
       z-index: 50;
     }
     .toast.show { opacity: 1; }
+
+    /* Mode switcher & Kitchen Prep styles */
+    .mode-bar {
+      max-width: 720px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #efe6d8;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mode-tab.active {
+      background: var(--espresso);
+      color: #fffaf2;
+      box-shadow: 0 2px 8px rgba(74, 32, 18, 0.18);
+    }
+    .hidden { display: none !important; }
+    .editing-banner {
+      background: var(--saffron-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--espresso);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .btn-prep {
+      background: var(--saffron);
+      color: #fff;
+    }
+    .btn-prep:hover { filter: brightness(0.95); }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      font-weight: 650;
+      border: 1px solid var(--border);
+      background: #f8f3ea;
+      color: var(--espresso);
+      cursor: pointer;
+    }
+    .prep-drawer {
+      margin-top: 12px;
+      padding: 14px;
+      background: #faf5ec;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .field-grid { grid-template-columns: 1fr; }
+    }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .conn-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--pistachio-soft);
+      color: var(--pistachio);
+    }
+    .conn-pill.disconnected {
+      background: var(--warn-bg);
+      color: #8a5600;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #f8f3ea;
+      color: var(--espresso);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+    .date-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .date-group-header {
+      background: #f6efe3;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .order-row {
+      padding: 10px 12px;
+      border-top: 1px solid #f0e8db;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff;
+    }
+    .order-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--espresso);
+      flex-shrink: 0;
+    }
+    .order-meta { flex: 1; min-width: 0; }
+    .order-title { font-weight: 700; font-size: 0.92rem; color: var(--espresso); }
+    .order-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .order-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .status-select {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 650;
+      background: #faf5ec;
+      color: var(--espresso);
+    }
+    .plan-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #efe7da;
+    }
+    .plan-section:first-of-type { margin-top: 8px; padding-top: 0; border-top: none; }
+    .plan-heading {
+      margin: 0 0 8px;
+      font-size: 0.84rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shop-list { list-style: none; margin: 0; padding: 0; }
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed #ece3d5;
+      font-size: 0.92rem;
+    }
+    .shop-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .shop-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--pistachio);
+    }
+    .shop-item.checked .shop-name,
+    .shop-item.checked .shop-qty {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+    .shop-qty { font-weight: 700; color: var(--espresso); white-space: nowrap; }
+    .prep-block {
+      background: #faf6ef;
+      border: 1px solid #ede4d5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .prep-block-title { font-weight: 700; color: var(--espresso); }
+    .prep-block-note { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>The Cannoliwalla Quoter</h1>
+        <h1>The Cannoliwalla</h1>
         <p id="syncStatus">Loading menu catalog…</p>
       </div>
       <button class="sync-btn" id="refreshBtn" type="button">↻ Sync Prices</button>
     </div>
   </header>
 
-  <main>
+  <nav class="mode-bar" aria-label="App Mode">
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabQuoteBtn" type="button">💰 Quote</button>
+      <button class="mode-tab" id="tabPrepBtn" type="button">🥣 Kitchen Prep</button>
+    </div>
+  </nav>
+
+  <main id="quoteView">
+    <div id="editingBanner" class="editing-banner hidden">
+      <span id="editingBannerText">Editing saved order</span>
+      <button class="btn-sm" id="cancelEditBtn" type="button">Cancel Edit</button>
+    </div>
     <!-- 1. Paste Order Card -->
     <section class="card">
       <div class="section-title">
@@ -440,6 +695,38 @@
         <button class="btn btn-whatsapp" id="waShareBtn" type="button">💬 Send on WhatsApp</button>
       </div>
 
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn btn-prep" id="openSavePrepBtn" type="button">🥣 Save to Kitchen Prep</button>
+      </div>
+
+      <div id="savePrepDrawer" class="prep-drawer hidden">
+        <div class="section-title" style="margin-bottom:2px;">
+          <span id="savePrepHeading">Save Order to Private Kitchen Sheet</span>
+          <button class="btn-sm" id="closeSavePrepBtn" type="button">✕</button>
+        </div>
+        <div id="assortedSaveWarn" class="alert alert-warn hidden">
+          ⚠️ This order includes an <strong>Assorted</strong> item. For accurate ingredient weights, consider splitting it into specific flavours above before saving.
+        </div>
+        <div class="field-grid">
+          <div>
+            <label class="field-label" for="prepCustomerName">Customer Name *</label>
+            <input class="field-input" id="prepCustomerName" type="text" placeholder="e.g. Sarah" />
+          </div>
+          <div>
+            <label class="field-label" for="prepDeliveryDate">Delivery Date *</label>
+            <input class="field-input" id="prepDeliveryDate" type="date" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="prepOrderNotes">Notes (optional)</label>
+          <input class="field-input" id="prepOrderNotes" type="text" placeholder="e.g. Pickup 2pm, nut allergy note" />
+        </div>
+        <div id="savePrepError" class="alert alert-err hidden"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="confirmSavePrepBtn" type="button">Save Order</button>
+        </div>
+      </div>
+
       <details style="margin-top:12px;">
         <summary>Preview formatted WhatsApp message</summary>
         <pre id="waPreview"></pre>
@@ -469,11 +756,83 @@
     </section>
   </main>
 
+  <!-- Kitchen Prep View (Private Google Sheet powered) -->
+  <main id="prepView" class="hidden">
+    <section class="card">
+      <div class="conn-bar">
+        <span id="kitchenConnPill" class="conn-pill disconnected">Not Connected</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-sm" id="kitchenSyncBtn" type="button">↻ Refresh Sheet</button>
+          <button class="btn-sm" id="toggleKitchenSettingsBtn" type="button">⚙ Connection</button>
+        </div>
+      </div>
+
+      <div id="kitchenSettingsPanel" class="prep-drawer hidden" style="margin-top:12px;">
+        <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">
+          Recipes and orders stay strictly in your private Google Sheet. Paste your Apps Script Web App URL and Secret Key once per phone (stored only in this browser).
+        </div>
+        <div>
+          <label class="field-label" for="kitchenEndpointInput">Apps Script Web App URL</label>
+          <input class="field-input" id="kitchenEndpointInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div>
+          <label class="field-label" for="kitchenTokenInput">Private Secret Key (API_TOKEN)</label>
+          <input class="field-input" id="kitchenTokenInput" type="password" placeholder="Paste token from setupTemplateSheets()" />
+        </div>
+        <div id="kitchenConfigError" class="alert alert-err hidden"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveKitchenConfigBtn" type="button">Save & Connect</button>
+          <button class="btn btn-secondary" id="copyPairingLinkBtn" type="button">🔗 Copy Pairing Link</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>Upcoming Orders</span>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="upcoming" type="button">Upcoming</button>
+          <button class="filter-pill" data-filter="all" type="button">All</button>
+          <button class="filter-pill" data-filter="delivered" type="button">Delivered</button>
+        </div>
+      </div>
+      <div id="kitchenSyncError" class="alert alert-err hidden"></div>
+      <div id="ordersListArea" style="font-size:0.88rem;color:var(--muted);">
+        Connect your private Kitchen Sheet above to see saved orders.
+      </div>
+    </section>
+
+    <section class="card" id="planCard">
+      <div class="section-title">
+        <span>Plan-on-a-Page</span>
+        <button class="btn-sm" id="copyShoppingBtn" type="button">📋 Copy Shopping List</button>
+      </div>
+      <div id="planHeaderSummary" style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+        Select one or more orders above to calculate shopping, base prep, and mixing weights.
+      </div>
+      <div id="planWarningsArea"></div>
+      <div id="planContentArea"></div>
+    </section>
+  </main>
+
   <div class="toast" id="toast">Copied!</div>
 
   <script type="module">
     import { parseOrderText } from './lib/parser.mjs';
     import { calculateOrderQuote } from './lib/pricing.mjs';
+    import {
+      normalizeOrderItemsForPrep,
+      buildPrepPlan,
+      formatShoppingListText,
+      normalizeDateYmd,
+    } from './lib/prep.mjs';
+    import {
+      loadKitchenConfig,
+      saveKitchenConfig,
+      parseSetupHash,
+      createSetupHash,
+      createKitchenClient,
+    } from './lib/kitchen-client.mjs';
 
     let catalog = null;
     let currentItems = [];
@@ -889,7 +1248,622 @@
       showToast('Settings saved');
     });
 
+    // =========================================================================
+    // Kitchen Prep State, Pairing, Orders & Plan-on-a-Page
+    // =========================================================================
+    let activeMode = 'quote';
+    let editingOrderId = null;
+    let kitchenData = { bases: [], recipes: [], orders: [], settings: {} };
+    let selectedOrderIds = new Set();
+    let orderFilter = 'upcoming';
+    let currentPrepPlan = null;
+
+    function getDefaultDeliveryDateYmd() {
+      const d = new Date();
+      // Default to upcoming Saturday (or tomorrow if today is Saturday)
+      const day = d.getDay();
+      const daysUntilSat = day === 6 ? 1 : (6 - day);
+      d.setDate(d.getDate() + daysUntilSat);
+      return normalizeDateYmd(d);
+    }
+
+    function setMode(mode) {
+      activeMode = mode;
+      const isPrep = mode === 'prep';
+      document.getElementById('quoteView').classList.toggle('hidden', isPrep);
+      document.getElementById('prepView').classList.toggle('hidden', !isPrep);
+      document.getElementById('tabQuoteBtn').classList.toggle('active', !isPrep);
+      document.getElementById('tabPrepBtn').classList.toggle('active', isPrep);
+      if (isPrep) {
+        updateKitchenConnUi();
+        if (loadKitchenConfig() && kitchenData.orders.length === 0) {
+          syncKitchenData();
+        }
+      }
+    }
+
+    function updateEditingUi() {
+      const banner = document.getElementById('editingBanner');
+      const openBtn = document.getElementById('openSavePrepBtn');
+      const heading = document.getElementById('savePrepHeading');
+      const confirmBtn = document.getElementById('confirmSavePrepBtn');
+      if (editingOrderId) {
+        const cust = document.getElementById('prepCustomerName').value.trim() || 'saved order';
+        document.getElementById('editingBannerText').textContent = `Editing saved order for ${cust}`;
+        banner.classList.remove('hidden');
+        openBtn.textContent = '💾 Update Saved Order';
+        heading.textContent = 'Update Saved Kitchen Order';
+        confirmBtn.textContent = 'Update Order';
+      } else {
+        banner.classList.add('hidden');
+        openBtn.textContent = '🥣 Save to Kitchen Prep';
+        heading.textContent = 'Save Order to Private Kitchen Sheet';
+        confirmBtn.textContent = 'Save Order';
+      }
+    }
+
+    function clearEditingState() {
+      editingOrderId = null;
+      document.getElementById('prepCustomerName').value = '';
+      document.getElementById('prepDeliveryDate').value = getDefaultDeliveryDateYmd();
+      document.getElementById('prepOrderNotes').value = '';
+      document.getElementById('savePrepError').classList.add('hidden');
+      document.getElementById('savePrepDrawer').classList.add('hidden');
+      updateEditingUi();
+    }
+
+    function buildItemsSummaryText(items) {
+      const norm = normalizeOrderItemsForPrep(items);
+      return norm
+        .map((it) => {
+          const flav = it.flavourKey ? `${it.flavourKey.replace(/_/g, ' ')} ` : '';
+          const unit = it.demandUnit === 'grams' ? 'g' : it.demandUnit === 'pieces' ? 'x' : 'x';
+          return `${it.demandQty}${unit} ${flav}${it.productKey.replace(/_/g, ' ')}`;
+        })
+        .join(', ');
+    }
+
+    function updateKitchenConnUi() {
+      const cfg = loadKitchenConfig();
+      const pill = document.getElementById('kitchenConnPill');
+      const panel = document.getElementById('kitchenSettingsPanel');
+      if (cfg) {
+        pill.textContent = '● Connected to Private Sheet';
+        pill.classList.remove('disconnected');
+        document.getElementById('kitchenEndpointInput').value = cfg.endpointUrl;
+        document.getElementById('kitchenTokenInput').value = cfg.apiToken;
+      } else {
+        pill.textContent = 'Not Connected';
+        pill.classList.add('disconnected');
+        panel.classList.remove('hidden');
+      }
+    }
+
+    async function syncKitchenData({ silent = false } = {}) {
+      const cfg = loadKitchenConfig();
+      const errEl = document.getElementById('kitchenSyncError');
+      errEl.classList.add('hidden');
+      if (!cfg) {
+        updateKitchenConnUi();
+        return;
+      }
+      const syncBtn = document.getElementById('kitchenSyncBtn');
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Syncing…';
+      try {
+        const client = createKitchenClient(cfg);
+        const data = await client.sync();
+        kitchenData = {
+          bases: data.bases || [],
+          recipes: data.recipes || [],
+          orders: data.orders || [],
+          settings: data.settings || {},
+        };
+        // Auto-select upcoming pending orders on first sync if nothing selected
+        if (selectedOrderIds.size === 0) {
+          const todayYmd = normalizeDateYmd(new Date());
+          const upcoming = kitchenData.orders.filter(
+            (o) => (o.status === 'pending' || o.status === 'shopped') && (!o.delivery_date || o.delivery_date >= todayYmd)
+          );
+          if (upcoming.length > 0) {
+            const firstDate = upcoming.map((o) => o.delivery_date).filter(Boolean).sort()[0];
+            for (const o of upcoming) {
+              if (!firstDate || o.delivery_date === firstDate) selectedOrderIds.add(o.order_id);
+            }
+          }
+        }
+        renderOrdersList();
+        renderPlanOnAPage();
+        if (!silent) showToast('Kitchen Sheet synced!');
+      } catch (err) {
+        errEl.textContent = `Could not sync Kitchen Sheet: ${err.message}`;
+        errEl.classList.remove('hidden');
+      } finally {
+        syncBtn.disabled = false;
+        syncBtn.textContent = '↻ Refresh Sheet';
+      }
+    }
+
+    function getFilteredOrders() {
+      const todayYmd = normalizeDateYmd(new Date());
+      return (kitchenData.orders || [])
+        .filter((o) => {
+          const st = String(o.status || 'pending').toLowerCase();
+          if (orderFilter === 'delivered') return st === 'delivered';
+          if (orderFilter === 'upcoming') {
+            return st !== 'delivered' && st !== 'cancelled' && (!o.delivery_date || o.delivery_date >= todayYmd);
+          }
+          return true;
+        })
+        .sort((a, b) => String(a.delivery_date || '9999').localeCompare(String(b.delivery_date || '9999')));
+    }
+
+    function renderOrdersList() {
+      const area = document.getElementById('ordersListArea');
+      area.innerHTML = '';
+      if (!loadKitchenConfig()) {
+        area.textContent = 'Connect your private Kitchen Sheet above to see saved orders.';
+        return;
+      }
+      const orders = getFilteredOrders();
+      if (!orders.length) {
+        area.textContent = 'No orders match this filter. Save an order from the Quote tab to get started.';
+        return;
+      }
+
+      // Group by delivery_date
+      const groups = new Map();
+      for (const o of orders) {
+        const d = normalizeDateYmd(o.delivery_date) || 'No Date';
+        if (!groups.has(d)) groups.set(d, []);
+        groups.get(d).push(o);
+      }
+
+      for (const [dateKey, dateOrders] of groups.entries()) {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'date-group';
+
+        const header = document.createElement('div');
+        header.className = 'date-group-header';
+
+        const dayLabel = document.createElement('label');
+        dayLabel.style.display = 'flex';
+        dayLabel.style.alignItems = 'center';
+        dayLabel.style.gap = '8px';
+        dayLabel.style.cursor = 'pointer';
+
+        const dayCb = document.createElement('input');
+        dayCb.type = 'checkbox';
+        dayCb.checked = dateOrders.every((o) => selectedOrderIds.has(o.order_id));
+        dayCb.addEventListener('change', () => {
+          for (const o of dateOrders) {
+            if (dayCb.checked) selectedOrderIds.add(o.order_id);
+            else selectedOrderIds.delete(o.order_id);
+          }
+          renderOrdersList();
+          renderPlanOnAPage();
+        });
+
+        const dayText = document.createElement('span');
+        dayText.textContent = `${dateKey} (${dateOrders.length} order${dateOrders.length === 1 ? '' : 's'})`;
+        dayLabel.append(dayCb, dayText);
+        header.appendChild(dayLabel);
+        groupEl.appendChild(header);
+
+        for (const ord of dateOrders) {
+          const row = document.createElement('div');
+          row.className = 'order-row';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = selectedOrderIds.has(ord.order_id);
+          cb.addEventListener('change', () => {
+            if (cb.checked) selectedOrderIds.add(ord.order_id);
+            else selectedOrderIds.delete(ord.order_id);
+            renderOrdersList();
+            renderPlanOnAPage();
+          });
+
+          const meta = document.createElement('div');
+          meta.className = 'order-meta';
+
+          const title = document.createElement('div');
+          title.className = 'order-title';
+          title.textContent = ord.customer_name || 'Customer';
+
+          const sub = document.createElement('div');
+          sub.className = 'order-sub';
+          sub.textContent = ord.items_summary || '(No summary)';
+
+          meta.append(title, sub);
+          if (ord.notes) {
+            const noteEl = document.createElement('div');
+            noteEl.className = 'order-sub';
+            noteEl.textContent = `Note: ${ord.notes}`;
+            meta.appendChild(noteEl);
+          }
+
+          const actions = document.createElement('div');
+          actions.className = 'order-actions';
+
+          const statusSel = document.createElement('select');
+          statusSel.className = 'status-select';
+          for (const st of ['pending', 'shopped', 'prepped', 'delivered', 'cancelled']) {
+            const opt = document.createElement('option');
+            opt.value = st;
+            opt.textContent = st.charAt(0).toUpperCase() + st.slice(1);
+            if (String(ord.status || 'pending').toLowerCase() === st) opt.selected = true;
+            statusSel.appendChild(opt);
+          }
+          statusSel.addEventListener('change', async () => {
+            const prevStatus = ord.status;
+            const nextStatus = statusSel.value;
+            statusSel.disabled = true;
+            try {
+              const client = createKitchenClient(loadKitchenConfig());
+              await client.updateOrderStatus(ord.order_id, nextStatus);
+              ord.status = nextStatus;
+              showToast(`Marked ${ord.customer_name} as ${nextStatus}`);
+              renderOrdersList();
+              renderPlanOnAPage();
+            } catch (err) {
+              statusSel.value = prevStatus || 'pending';
+              showToast(`Update failed: ${err.message}`);
+            } finally {
+              statusSel.disabled = false;
+            }
+          });
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-sm';
+          editBtn.textContent = '✏️ Edit in Quoter';
+          editBtn.addEventListener('click', () => {
+            let parsedItems = [];
+            try {
+              parsedItems = typeof ord.items_json === 'string' ? JSON.parse(ord.items_json) : ord.items || [];
+            } catch {
+              parsedItems = [];
+            }
+            editingOrderId = ord.order_id;
+            currentItems = parsedItems;
+            document.getElementById('orderInput').value = ord.raw_text || ord.items_summary || '';
+            document.getElementById('prepCustomerName').value = ord.customer_name || '';
+            document.getElementById('prepDeliveryDate').value = normalizeDateYmd(ord.delivery_date) || getDefaultDeliveryDateYmd();
+            document.getElementById('prepOrderNotes').value = ord.notes || '';
+            updateEditingUi();
+            requoteFromItems();
+            setMode('quote');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+          actions.append(statusSel, editBtn);
+          meta.appendChild(actions);
+          row.append(cb, meta);
+          groupEl.appendChild(row);
+        }
+
+        area.appendChild(groupEl);
+      }
+    }
+
+    function getShoppingCheckState(bundleKey) {
+      try {
+        return JSON.parse(localStorage.getItem(`cw_shop_checks_${bundleKey}`) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function setShoppingCheckState(bundleKey, state) {
+      localStorage.setItem(`cw_shop_checks_${bundleKey}`, JSON.stringify(state));
+    }
+
+    function renderPlanOnAPage() {
+      const headerEl = document.getElementById('planHeaderSummary');
+      const warnArea = document.getElementById('planWarningsArea');
+      const contentArea = document.getElementById('planContentArea');
+      warnArea.innerHTML = '';
+      contentArea.innerHTML = '';
+
+      const selectedOrders = (kitchenData.orders || []).filter((o) => selectedOrderIds.has(o.order_id));
+      if (!selectedOrders.length) {
+        currentPrepPlan = null;
+        headerEl.textContent = 'Select one or more orders above to calculate shopping, base prep, and mixing weights.';
+        return;
+      }
+
+      const plan = buildPrepPlan(selectedOrders, kitchenData.recipes, kitchenData.bases, kitchenData.settings);
+      currentPrepPlan = plan;
+      headerEl.textContent = `${plan.header.dateRange} • ${plan.header.orderCount} order${plan.header.orderCount === 1 ? '' : 's'} • ${plan.header.totalItemsSummary}`;
+
+      for (const w of plan.warnings || []) {
+        const div = document.createElement('div');
+        div.className = 'alert alert-warn';
+        div.textContent = `⚠️ ${w.message}`;
+        warnArea.appendChild(div);
+      }
+
+      const bundleKey = selectedOrders.map((o) => o.order_id).sort().join('_');
+      const checks = getShoppingCheckState(bundleKey);
+
+      // 1. Shopping List
+      const sec1 = document.createElement('div');
+      sec1.className = 'plan-section';
+      sec1.innerHTML = '<div class="plan-heading"><span>1. Shopping List (Raw Ingredients)</span></div>';
+      const ul = document.createElement('ul');
+      ul.className = 'shop-list';
+      if (!plan.shoppingList.length) {
+        const empty = document.createElement('li');
+        empty.style.color = 'var(--muted)';
+        empty.style.fontSize = '0.86rem';
+        empty.textContent = 'No raw ingredients calculated yet (add matching recipes in your private Google Sheet).';
+        ul.appendChild(empty);
+      } else {
+        for (const item of plan.shoppingList) {
+          const itemKey = `${item.name}|${item.unit}`;
+          const li = document.createElement('li');
+          li.className = 'shop-item' + (checks[itemKey] ? ' checked' : '');
+
+          const lbl = document.createElement('label');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(checks[itemKey]);
+          cb.addEventListener('change', () => {
+            checks[itemKey] = cb.checked;
+            setShoppingCheckState(bundleKey, checks);
+            li.classList.toggle('checked', cb.checked);
+          });
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'shop-name';
+          nameSpan.textContent = item.name;
+          lbl.append(cb, nameSpan);
+
+          const qtySpan = document.createElement('span');
+          qtySpan.className = 'shop-qty';
+          qtySpan.textContent = item.displayQty;
+
+          li.append(lbl, qtySpan);
+          ul.appendChild(li);
+        }
+      }
+      sec1.appendChild(ul);
+      contentArea.appendChild(sec1);
+
+      // 2. Base Prep
+      if (plan.basePrep.length) {
+        const sec2 = document.createElement('div');
+        sec2.className = 'plan-section';
+        sec2.innerHTML = '<div class="plan-heading"><span>2. Base Prep (Ahead of Time)</span></div>';
+        for (const b of plan.basePrep) {
+          const block = document.createElement('div');
+          block.className = 'prep-block';
+          const inputsStr = b.inputs.map((i) => `${i.displayQty} ${i.name}`).join(' + ');
+          const title = document.createElement('div');
+          title.className = 'prep-block-title';
+          title.textContent = `${b.baseName}: ${b.displayQty}`;
+          const sub = document.createElement('div');
+          sub.textContent = inputsStr ? `← ${inputsStr}` : '';
+          block.append(title, sub);
+          if (b.notes) {
+            const n = document.createElement('div');
+            n.className = 'prep-block-note';
+            n.textContent = b.notes;
+            block.appendChild(n);
+          }
+          sec2.appendChild(block);
+        }
+        contentArea.appendChild(sec2);
+      }
+
+      // 3. Flavor Mixing
+      if (plan.flavorMixing.length) {
+        const sec3 = document.createElement('div');
+        sec3.className = 'plan-section';
+        sec3.innerHTML = '<div class="plan-heading"><span>3. Flavor Mixing (Per Bowl)</span></div>';
+        for (const m of plan.flavorMixing) {
+          const block = document.createElement('div');
+          block.className = 'prep-block';
+          const title = document.createElement('div');
+          title.className = 'prep-block-title';
+          title.textContent = `${m.label} (${m.totalQty} ${m.unit})`;
+          const ingLine = document.createElement('div');
+          ingLine.textContent = m.ingredients.map((i) => `${i.displayQty} ${i.name}`).join(' • ');
+          block.append(title, ingLine);
+          if (m.notes) {
+            const n = document.createElement('div');
+            n.className = 'prep-block-note';
+            n.textContent = m.notes;
+            block.appendChild(n);
+          }
+          sec3.appendChild(block);
+        }
+        contentArea.appendChild(sec3);
+      }
+
+      // 4. Order Packing Split
+      const sec4 = document.createElement('div');
+      sec4.className = 'plan-section';
+      sec4.innerHTML = '<div class="plan-heading"><span>4. Order Packing Split</span></div>';
+      for (const o of plan.orderSplits) {
+        const block = document.createElement('div');
+        block.className = 'prep-block';
+        const title = document.createElement('div');
+        title.className = 'prep-block-title';
+        title.textContent = `${o.customerName}${o.deliveryDate ? ` (${o.deliveryDate})` : ''}`;
+        const lines = document.createElement('div');
+        lines.textContent = o.lines.map((l) => `${l.qty}${l.unit === 'g' ? 'g' : '×'} ${l.label}`).join(', ');
+        block.append(title, lines);
+        if (o.notes) {
+          const n = document.createElement('div');
+          n.className = 'prep-block-note';
+          n.textContent = `Note: ${o.notes}`;
+          block.appendChild(n);
+        }
+        sec4.appendChild(block);
+      }
+      contentArea.appendChild(sec4);
+    }
+
+    // Event bindings for Kitchen Prep & Quoter Handoff
+    document.getElementById('tabQuoteBtn').addEventListener('click', () => setMode('quote'));
+    document.getElementById('tabPrepBtn').addEventListener('click', () => setMode('prep'));
+    document.getElementById('cancelEditBtn').addEventListener('click', clearEditingState);
+
+    document.getElementById('openSavePrepBtn').addEventListener('click', () => {
+      const drawer = document.getElementById('savePrepDrawer');
+      const isOpening = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      if (isOpening) {
+        if (!document.getElementById('prepDeliveryDate').value) {
+          document.getElementById('prepDeliveryDate').value = getDefaultDeliveryDateYmd();
+        }
+        const hasAssorted = currentItems.some((it) => it.flavourKey === 'assorted');
+        document.getElementById('assortedSaveWarn').classList.toggle('hidden', !hasAssorted);
+        document.getElementById('savePrepError').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('closeSavePrepBtn').addEventListener('click', () => {
+      document.getElementById('savePrepDrawer').classList.add('hidden');
+    });
+
+    document.getElementById('confirmSavePrepBtn').addEventListener('click', async () => {
+      const errEl = document.getElementById('savePrepError');
+      errEl.classList.add('hidden');
+      const cfg = loadKitchenConfig();
+      if (!cfg) {
+        errEl.textContent = 'Connect your private Kitchen Sheet first (switch to the Kitchen Prep tab → Connection).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const customerName = document.getElementById('prepCustomerName').value.trim();
+      const deliveryDate = normalizeDateYmd(document.getElementById('prepDeliveryDate').value);
+      const notes = document.getElementById('prepOrderNotes').value.trim();
+      if (!customerName) {
+        errEl.textContent = 'Please enter a customer name.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!deliveryDate) {
+        errEl.textContent = 'Please select a delivery date.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!currentItems.length) {
+        errEl.textContent = 'Add at least one item before saving.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('confirmSavePrepBtn');
+      const prevLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      try {
+        const normalizedItems = normalizeOrderItemsForPrep(currentItems);
+        const client = createKitchenClient(cfg);
+        const res = await client.saveOrder({
+          orderId: editingOrderId || undefined,
+          customerName,
+          deliveryDate,
+          items: normalizedItems,
+          itemsSummary: buildItemsSummaryText(normalizedItems),
+          rawText: document.getElementById('orderInput').value.trim(),
+          notes,
+        });
+        const savedId = res.orderId;
+        clearEditingState();
+        showToast(res.updated ? 'Saved order updated!' : 'Order saved to Kitchen Prep!');
+        if (savedId) {
+          selectedOrderIds = new Set([savedId]);
+        }
+        setMode('prep');
+        await syncKitchenData({ silent: true });
+      } catch (err) {
+        errEl.textContent = `Save failed (your form was kept): ${err.message}`;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+      }
+    });
+
+    document.getElementById('toggleKitchenSettingsBtn').addEventListener('click', () => {
+      document.getElementById('kitchenSettingsPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('saveKitchenConfigBtn').addEventListener('click', async () => {
+      const errEl = document.getElementById('kitchenConfigError');
+      errEl.classList.add('hidden');
+      try {
+        saveKitchenConfig({
+          endpointUrl: document.getElementById('kitchenEndpointInput').value,
+          apiToken: document.getElementById('kitchenTokenInput').value,
+        });
+        updateKitchenConnUi();
+        document.getElementById('kitchenSettingsPanel').classList.add('hidden');
+        await syncKitchenData();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('copyPairingLinkBtn').addEventListener('click', async () => {
+      const cfg = loadKitchenConfig();
+      if (!cfg) {
+        showToast('Save connection first');
+        return;
+      }
+      const baseUrl = window.location.href.split('#')[0];
+      const link = baseUrl + createSetupHash(cfg);
+      await navigator.clipboard.writeText(link);
+      showToast('Private pairing link copied! Send once to 2nd phone.');
+    });
+
+    document.getElementById('kitchenSyncBtn').addEventListener('click', () => syncKitchenData());
+
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        orderFilter = pill.dataset.filter;
+        renderOrdersList();
+      });
+    });
+
+    document.getElementById('copyShoppingBtn').addEventListener('click', async () => {
+      if (!currentPrepPlan) {
+        showToast('Select an order first');
+        return;
+      }
+      await navigator.clipboard.writeText(formatShoppingListText(currentPrepPlan));
+      showToast('Shopping list copied!');
+    });
+
+    // Handle one-time private #setup= pairing hash safely
+    function handleSetupHashOnBoot() {
+      const incoming = parseSetupHash(window.location.hash);
+      if (!incoming) return;
+      try {
+        const existing = loadKitchenConfig();
+        const shouldSave =
+          !existing ||
+          window.confirm('This phone is already connected to a Kitchen Sheet. Replace the existing connection?');
+        if (shouldSave) {
+          saveKitchenConfig(incoming);
+          showToast('Kitchen Sheet paired on this phone!');
+          setMode('prep');
+        }
+      } finally {
+        // Always strip secret pairing hash from URL & browser history immediately
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
     (async () => {
+      handleSetupHashOnBoot();
       await loadCatalog(false);
       await calculateFromText();
     })();
