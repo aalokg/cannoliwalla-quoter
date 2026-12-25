@@ -933,6 +933,8 @@
       formatFullPrepPlanText,
       buildRecipeCards,
       scaleCardIngredients,
+      buildOrderRecipeCards,
+      formatOrderRecipeCardText,
       normalizeDateYmd,
     } from './lib/prep.mjs';
     import {
@@ -1658,7 +1660,19 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
           });
 
-          actions.append(statusSel, editBtn);
+          const cardQuickBtn = document.createElement('button');
+          cardQuickBtn.type = 'button';
+          cardQuickBtn.className = 'btn-sm';
+          cardQuickBtn.textContent = '📖 Recipe Card';
+          cardQuickBtn.addEventListener('click', () => {
+            selectedOrderIds = new Set([ord.order_id]);
+            renderOrdersList();
+            renderPlanOnAPage();
+            const target = document.getElementById('orderRecipeCardsSection') || document.getElementById('planCard');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          actions.append(statusSel, cardQuickBtn, editBtn);
           meta.appendChild(actions);
           row.append(cb, meta);
           groupEl.appendChild(row);
@@ -1802,25 +1816,116 @@
         contentArea.appendChild(sec3);
       }
 
-      // 4. Order Packing Split
+      // 4. Order Packing Split & Custom Recipe Cards (per order)
+      const orderCards = buildOrderRecipeCards(selectedOrders, kitchenData.recipes, kitchenData.bases, kitchenData.settings);
       const sec4 = document.createElement('div');
       sec4.className = 'plan-section';
-      sec4.innerHTML = '<div class="plan-heading"><span>4. Order Packing Split</span></div>';
-      for (const o of plan.orderSplits) {
+      sec4.id = 'orderRecipeCardsSection';
+      sec4.innerHTML = '<div class="plan-heading"><span>4. Order Packing Split & Custom Recipe Cards</span></div>';
+      for (const oc of orderCards) {
         const block = document.createElement('div');
-        block.className = 'prep-block';
+        block.className = 'recipe-card-item';
+        block.style.marginTop = '8px';
+
+        const head = document.createElement('div');
+        head.className = 'recipe-card-head';
+
+        const headLeft = document.createElement('div');
         const title = document.createElement('div');
-        title.className = 'prep-block-title';
-        title.textContent = `${o.customerName}${o.deliveryDate ? ` (${o.deliveryDate})` : ''}`;
-        const lines = document.createElement('div');
-        lines.textContent = o.lines.map((l) => `${l.qty}${l.unit === 'g' ? 'g' : '×'} ${l.label}`).join(', ');
-        block.append(title, lines);
-        if (o.notes) {
+        title.className = 'recipe-card-title';
+        title.textContent = `${oc.customerName}${oc.deliveryDate ? ` (${oc.deliveryDate})` : ''}`;
+        const splitLine = document.createElement('div');
+        splitLine.className = 'recipe-card-meta';
+        splitLine.textContent = oc.lines.map((l) => `${l.qty}${l.unit === 'g' ? 'g' : '×'} ${l.label}`).join(', ');
+        headLeft.append(title, splitLine);
+
+        const copyOrderCardBtn = document.createElement('button');
+        copyOrderCardBtn.type = 'button';
+        copyOrderCardBtn.className = 'btn-sm';
+        copyOrderCardBtn.textContent = '📋 Copy Card';
+        copyOrderCardBtn.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(formatOrderRecipeCardText(oc));
+          showToast(`${oc.customerName}'s recipe card copied!`);
+        });
+
+        head.append(headLeft, copyOrderCardBtn);
+        block.appendChild(head);
+
+        if (oc.notes) {
           const n = document.createElement('div');
           n.className = 'prep-block-note';
-          n.textContent = `Note: ${o.notes}`;
+          n.style.marginBottom = '6px';
+          n.textContent = `Note: ${oc.notes}`;
           block.appendChild(n);
         }
+
+        const details = document.createElement('details');
+        if (orderCards.length === 1) details.open = true;
+        const summary = document.createElement('summary');
+        summary.style.fontSize = '0.84rem';
+        summary.textContent = '📖 Custom Recipe Card for this order';
+        details.appendChild(summary);
+
+        if (oc.basePrep.length) {
+          const baseWrap = document.createElement('div');
+          baseWrap.style.marginTop = '8px';
+          const baseHdr = document.createElement('div');
+          baseHdr.style.fontSize = '0.76rem';
+          baseHdr.style.fontWeight = '750';
+          baseHdr.style.color = 'var(--terracotta)';
+          baseHdr.style.textTransform = 'uppercase';
+          baseHdr.textContent = 'Base Prep';
+          baseWrap.appendChild(baseHdr);
+          for (const b of oc.basePrep) {
+            const row = document.createElement('div');
+            row.className = 'recipe-ing-row';
+            const inputsStr = b.inputs.map((i) => `${i.displayQty} ${i.name}`).join(' + ');
+            const left = document.createElement('span');
+            left.textContent = `${b.baseName}${inputsStr ? ` (← ${inputsStr})` : ''}`;
+            const right = document.createElement('strong');
+            right.textContent = b.displayQty;
+            row.append(left, right);
+            baseWrap.appendChild(row);
+          }
+          details.appendChild(baseWrap);
+        }
+
+        for (const m of oc.flavorMixing) {
+          const mixWrap = document.createElement('div');
+          mixWrap.style.marginTop = '8px';
+          const mixHdr = document.createElement('div');
+          mixHdr.style.fontSize = '0.82rem';
+          mixHdr.style.fontWeight = '750';
+          mixHdr.style.color = 'var(--espresso)';
+          mixHdr.textContent = `${m.label} (${m.totalQty} ${m.unit})`;
+          mixWrap.appendChild(mixHdr);
+
+          for (const ing of m.ingredients) {
+            const row = document.createElement('div');
+            row.className = 'recipe-ing-row';
+            const left = document.createElement('span');
+            left.textContent = ing.name;
+            if (ing.isBase) {
+              const b = document.createElement('span');
+              b.className = 'badge-base';
+              b.textContent = 'BASE';
+              left.appendChild(b);
+            }
+            const right = document.createElement('strong');
+            right.textContent = ing.displayQty;
+            row.append(left, right);
+            mixWrap.appendChild(row);
+          }
+          if (m.notes) {
+            const n = document.createElement('div');
+            n.className = 'prep-block-note';
+            n.textContent = m.notes;
+            mixWrap.appendChild(n);
+          }
+          details.appendChild(mixWrap);
+        }
+
+        block.appendChild(details);
         sec4.appendChild(block);
       }
       contentArea.appendChild(sec4);

@@ -12,6 +12,8 @@ import {
   formatFullPrepPlanText,
   buildRecipeCards,
   scaleCardIngredients,
+  buildOrderRecipeCards,
+  formatOrderRecipeCardText,
 } from '../lib/prep.mjs';
 
 const SAMPLE_BASES = [
@@ -549,4 +551,50 @@ test('formatFullPrepPlanText includes Shopping List, Base Prep, Flavor Mixing, a
   assert.ok(text.includes('50 g Mango Puree'));
   assert.ok(text.includes('ORDER PACKING SPLIT'));
   assert.ok(text.includes('Sarah'));
+});
+
+test('buildOrderRecipeCards produces an independent customized recipe card per order and formats it cleanly', () => {
+  const orders = [
+    {
+      order_id: 'ord_sarah',
+      customer_name: 'Sarah',
+      delivery_date: '2026-12-27',
+      notes: 'No nuts on top',
+      items: [
+        { productKey: 'cannoli', flavourKey: 'mango', quantity: 6, unitMode: 'pieces' },
+        { productKey: 'cannoli', flavourKey: 'rose', quantity: 3, unitMode: 'pieces' },
+      ],
+    },
+    {
+      order_id: 'ord_raj',
+      customer_name: 'Raj',
+      delivery_date: '2026-12-27',
+      items: [{ productKey: 'cannoli', flavourKey: 'mango', quantity: 12, unitMode: 'pieces' }],
+    },
+  ];
+
+  const cards = buildOrderRecipeCards(orders, SAMPLE_RECIPES, SAMPLE_BASES, {});
+  assert.equal(cards.length, 2);
+
+  const sarah = cards[0];
+  assert.equal(sarah.customerName, 'Sarah');
+  // Sarah: 6 Mango (120g chakka, 30g mango puree) + 3 Rose (60g chakka, 30g rose syrup) => 180g chakka -> 540g Raw Yogurt
+  assert.equal(sarah.basePrep[0].totalQty, 180);
+  assert.equal(sarah.flavorMixing.length, 2);
+  assert.equal(sarah.flavorMixing.find((m) => m.flavourKey === 'mango').ingredients.find((i) => i.name === 'Mango Puree').qty, 30);
+  assert.equal(sarah.flavorMixing.find((m) => m.flavourKey === 'rose').ingredients.find((i) => i.name === 'Rose Syrup').qty, 30);
+
+  const raj = cards[1];
+  assert.equal(raj.customerName, 'Raj');
+  // Raj: 12 Mango => 240g chakka, 60g mango puree
+  assert.equal(raj.basePrep[0].totalQty, 240);
+  assert.equal(raj.flavorMixing.length, 1);
+  assert.equal(raj.flavorMixing[0].ingredients.find((i) => i.name === 'Mango Puree').qty, 60);
+
+  const cardText = formatOrderRecipeCardText(sarah);
+  assert.ok(cardText.includes('RECIPE CARD: Sarah'));
+  assert.ok(cardText.includes('Mango Cannolis (6 pcs)'));
+  assert.ok(cardText.includes('Rose Cannolis (3 pcs)'));
+  assert.ok(cardText.includes('Chakka (Hung Yogurt): 180 g'));
+  assert.ok(cardText.includes('No nuts on top'));
 });

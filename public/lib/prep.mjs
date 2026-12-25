@@ -919,3 +919,66 @@ export function scaleCardIngredients(card, targetQty, { includeBuffer = false } 
     };
   });
 }
+
+export function buildOrderRecipeCards(orders = [], recipeRows = [], baseRows = [], settings = {}) {
+  return (orders || []).map((order) => {
+    const singlePlan = buildPrepPlan([order], recipeRows, baseRows, settings);
+    const split = singlePlan.orderSplits[0] || {
+      orderId: order.order_id || order.orderId || '',
+      customerName: order.customer_name || order.customerName || 'Customer',
+      deliveryDate: normalizeDateYmd(order.delivery_date || order.deliveryDate),
+      status: order.status || 'pending',
+      notes: order.notes || '',
+      lines: [],
+    };
+    return {
+      orderId: split.orderId,
+      customerName: split.customerName,
+      deliveryDate: split.deliveryDate,
+      status: split.status,
+      notes: split.notes,
+      lines: split.lines,
+      totalItemsSummary: singlePlan.header.totalItemsSummary,
+      basePrep: singlePlan.basePrep,
+      flavorMixing: singlePlan.flavorMixing,
+      shoppingList: singlePlan.shoppingList,
+      warnings: singlePlan.warnings,
+    };
+  });
+}
+
+export function formatOrderRecipeCardText(orderCard) {
+  if (!orderCard) return '';
+  const lines = [];
+  lines.push(
+    `RECIPE CARD: ${orderCard.customerName}${orderCard.deliveryDate ? ` (${orderCard.deliveryDate})` : ''} · ${orderCard.totalItemsSummary || ''}`
+  );
+  if (orderCard.notes) {
+    lines.push(`Note: ${orderCard.notes}`);
+  }
+  lines.push('');
+
+  if (orderCard.basePrep?.length) {
+    lines.push('BASE PREP:');
+    for (const b of orderCard.basePrep) {
+      const inputStr = b.inputs.map((i) => `${i.displayQty} ${i.name}`).join(' + ');
+      lines.push(`- ${b.baseName}: ${b.displayQty}${inputStr ? ` <- ${inputStr}` : ''}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('INGREDIENTS BY FLAVOUR:');
+  if (!orderCard.flavorMixing?.length) {
+    lines.push('- (No matching recipes found)');
+  } else {
+    for (const m of orderCard.flavorMixing) {
+      lines.push(`• ${m.label} (${m.totalQty} ${m.unit})`);
+      for (const ing of m.ingredients) {
+        lines.push(`  - ${ing.name}: ${ing.displayQty}${ing.isBase ? ' (base)' : ''}`);
+      }
+      if (m.notes) lines.push(`  Note: ${m.notes}`);
+    }
+  }
+
+  return lines.join('\n');
+}
