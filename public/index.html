@@ -659,13 +659,28 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-    .recipe-card-controls input[type="number"] {
-      width: 78px;
-      padding: 4px 8px;
+    .recipe-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: #faf5ec;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--espresso);
+      font-weight: 650;
+    }
+    .recipe-custom-row input[type="number"] {
+      width: 92px;
+      padding: 6px 9px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 650;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--espresso);
     }
     .recipe-ing-row {
       display: flex;
@@ -2211,21 +2226,52 @@
           });
           controls.appendChild(pill);
         }
+        el.appendChild(controls);
+
+        const customRow = document.createElement('div');
+        customRow.className = 'recipe-custom-row';
+        const customLbl = document.createElement('span');
+        customLbl.textContent = 'Custom amount:';
+
         const customInput = document.createElement('input');
         customInput.type = 'number';
-        customInput.min = '1';
+        customInput.inputMode = 'decimal';
+        customInput.min = '0.1';
         customInput.step = 'any';
+        customInput.placeholder = `e.g. ${card.yieldQty}`;
         customInput.value = String(targetQty);
-        customInput.title = `Custom ${unitShort}`;
-        customInput.addEventListener('change', () => {
+        customInput.setAttribute('aria-label', `Custom ${card.label} amount in ${unitShort}`);
+
+        const customUnit = document.createElement('span');
+        customUnit.textContent = unitShort;
+
+        const applyCustom = () => {
           const v = Number(customInput.value);
           if (Number.isFinite(v) && v > 0) {
             recipeCardTargets.set(card.id, v);
             renderRecipeCards();
+          } else {
+            showToast('Enter a number greater than 0');
+          }
+        };
+
+        customInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyCustom();
           }
         });
-        controls.appendChild(customInput);
-        el.appendChild(controls);
+        customInput.addEventListener('change', applyCustom);
+
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'btn-sm';
+        applyBtn.style.marginLeft = 'auto';
+        applyBtn.textContent = 'Apply';
+        applyBtn.addEventListener('click', applyCustom);
+
+        customRow.append(customLbl, customInput, customUnit, applyBtn);
+        el.appendChild(customRow);
 
         for (const ing of scaled) {
           const row = document.createElement('div');
