@@ -9,6 +9,9 @@ import {
   parseRecipesTable,
   buildPrepPlan,
   formatShoppingListText,
+  formatFullPrepPlanText,
+  buildRecipeCards,
+  scaleCardIngredients,
 } from '../lib/prep.mjs';
 
 const SAMPLE_BASES = [
@@ -498,4 +501,52 @@ test('parseBasesTable detects single-field yield conflicts and adopts yield when
   assert.ok(warnings.some((w) => w.includes('b1') && w.toLowerCase().includes('conflict')));
   assert.equal(bases.get('b2').yieldQty, 250);
   assert.equal(bases.get('b2').yieldUnit, 'g');
+});
+
+test('buildRecipeCards and scaleCardIngredients normalize bases and recipes to any target quantity', () => {
+  const { bases, recipes, warnings } = buildRecipeCards(SAMPLE_RECIPES, SAMPLE_BASES, {});
+  assert.equal(warnings.length, 0);
+  assert.equal(bases.length, 1);
+  assert.equal(recipes.length, 3);
+
+  const chakkaCard = bases[0];
+  assert.equal(chakkaCard.baseKey, 'chakka');
+  // Normalize 300g chakka base -> 100g target => 300g Raw Yogurt
+  const scaledBase = scaleCardIngredients(chakkaCard, 100);
+  assert.equal(scaledBase.find((i) => i.name === 'Raw Yogurt').qty, 300);
+
+  const mangoCard = recipes.find((r) => r.flavourKey === 'mango');
+  assert.ok(mangoCard);
+  // Normalize 6-pc Mango Cannoli recipe -> 1 piece => 20g Chakka, 5g Mango Puree, 1 pc Cannoli Shells
+  const perOne = scaleCardIngredients(mangoCard, 1);
+  assert.equal(perOne.find((i) => i.name === 'Chakka (Hung Yogurt)').qty, 20);
+  assert.equal(perOne.find((i) => i.name === 'Mango Puree').qty, 5);
+  assert.equal(perOne.find((i) => i.name === 'Cannoli Shells').qty, 1);
+
+  // Normalize to 20 pieces
+  const perTwenty = scaleCardIngredients(mangoCard, 20);
+  assert.equal(perTwenty.find((i) => i.name === 'Chakka (Hung Yogurt)').qty, 400);
+  assert.equal(perTwenty.find((i) => i.name === 'Mango Puree').qty, 100);
+  assert.equal(perTwenty.find((i) => i.name === 'Cannoli Shells').qty, 20);
+});
+
+test('formatFullPrepPlanText includes Shopping List, Base Prep, Flavor Mixing, and Order Packing Split', () => {
+  const orders = [
+    {
+      order_id: 'ord_full',
+      customer_name: 'Sarah',
+      delivery_date: '2026-12-27',
+      items: [{ productKey: 'cannoli', flavourKey: 'mango', quantity: 10, unitMode: 'pieces' }],
+    },
+  ];
+  const plan = buildPrepPlan(orders, SAMPLE_RECIPES, SAMPLE_BASES, {});
+  const text = formatFullPrepPlanText(plan);
+  assert.ok(text.includes('SHOPPING LIST'));
+  assert.ok(text.includes('BASE PREP'));
+  assert.ok(text.includes('FLAVOR MIXING'));
+  assert.ok(text.includes('Mango Cannolis (10 pcs)'));
+  assert.ok(text.includes('200 g Chakka (Hung Yogurt)'));
+  assert.ok(text.includes('50 g Mango Puree'));
+  assert.ok(text.includes('ORDER PACKING SPLIT'));
+  assert.ok(text.includes('Sarah'));
 });

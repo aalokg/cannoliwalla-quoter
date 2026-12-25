@@ -787,6 +787,146 @@ function formatShoppingListText(plan) {
   return lines.join('\n');
 }
 
+function formatFullPrepPlanText(plan) {
+  if (!plan) return '';
+  const lines = [];
+  const h = plan.header || {};
+  lines.push(`FULL PREP PLAN: ${h.dateRange || 'Upcoming'} (${h.orderCount || 0} order${h.orderCount === 1 ? '' : 's'} · ${h.totalItemsSummary || ''})`);
+  lines.push('');
+
+  if (plan.warnings?.length) {
+    lines.push('WARNINGS:');
+    for (const w of plan.warnings) {
+      lines.push(`! ${w.message}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('1. SHOPPING LIST:');
+  if (!plan.shoppingList?.length) {
+    lines.push('- (No raw ingredients calculated)');
+  } else {
+    for (const item of plan.shoppingList) {
+      lines.push(`[ ] ${item.name}: ${item.displayQty || formatQtyDisplay(item.qty, item.unit)}`);
+    }
+  }
+
+  if (plan.basePrep?.length) {
+    lines.push('');
+    lines.push('2. BASE PREP:');
+    for (const b of plan.basePrep) {
+      const inputStr = b.inputs.map((i) => `${i.displayQty} ${i.name}`).join(' + ');
+      lines.push(`- ${b.baseName}: ${b.displayQty}${inputStr ? ` <- ${inputStr}` : ''}`);
+      if (b.notes) lines.push(`  Note: ${b.notes}`);
+    }
+  }
+
+  if (plan.flavorMixing?.length) {
+    lines.push('');
+    lines.push('3. FLAVOR MIXING (PER BOWL):');
+    for (const m of plan.flavorMixing) {
+      const ingStr = m.ingredients.map((i) => `${i.displayQty} ${i.name}`).join(', ');
+      lines.push(`- ${m.label} (${m.totalQty} ${m.unit}): ${ingStr}`);
+      if (m.notes) lines.push(`  Note: ${m.notes}`);
+    }
+  }
+
+  if (plan.orderSplits?.length) {
+    lines.push('');
+    lines.push('4. ORDER PACKING SPLIT:');
+    for (const o of plan.orderSplits) {
+      const itemsStr = o.lines.map((l) => `${l.qty}${l.unit === 'g' ? 'g' : 'x'} ${l.label}`).join(', ');
+      lines.push(`- ${o.customerName}${o.deliveryDate ? ` (${o.deliveryDate})` : ''}: ${itemsStr}`);
+      if (o.notes) lines.push(`  Note: ${o.notes}`);
+    }
+  }
+
+  return lines.join('\n');
+}
+
+function buildRecipeCards(recipeRows = [], baseRows = [], settings = {}) {
+  const defaultBufferPct = parseOptionalNumber(settings?.default_buffer_pct) ?? 0;
+  const parsedBases = parseBasesTable(baseRows);
+  const parsedRecipes = parseRecipesTable(recipeRows);
+  const warnings = [...parsedBases.warnings, ...parsedRecipes.warnings];
+
+  const bases = Array.from(parsedBases.bases.values())
+    .filter((b) => Number.isFinite(b.yieldQty) && b.yieldQty > 0)
+    .map((b) => ({
+      kind: 'base',
+      id: `base:${b.baseKey}`,
+      baseKey: b.baseKey,
+      label: b.baseName,
+      yieldQty: b.yieldQty,
+      yieldUnit: b.yieldUnit,
+      bufferPct: b.bufferPct !== null ? b.bufferPct : defaultBufferPct,
+      notes: b.notes || '',
+      ingredients: b.ingredients.map((ing) => {
+        const childBase = ing.type === 'base' ? parsedBases.bases.get(ing.key) : null;
+        return {
+          name: childBase ? childBase.baseName : ing.key,
+          qty: ing.qty,
+          unit: ing.unit,
+          isBase: ing.type === 'base',
+        };
+      }),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+
+  const recipes = Array.from(parsedRecipes.recipes.values())
+    .filter((r) => Number.isFinite(r.yieldQty) && r.yieldQty > 0)
+    .map((r) => {
+      const prodLabel = getPrepProductLabel(r.productKey);
+      const flavLabel = getPrepFlavourLabel(r.flavourKey);
+      const fmtSuffix = r.formatKey ? ` (${r.formatKey.replace(/_/g, ' ')})` : '';
+      const label = `${flavLabel ? `${flavLabel} ` : ''}${prodLabel}${fmtSuffix}`;
+      return {
+        kind: 'recipe',
+        id: `recipe:${r.recipeId}`,
+        recipeId: r.recipeId,
+        productKey: r.productKey,
+        flavourKey: r.flavourKey,
+        formatKey: r.formatKey || null,
+        label,
+        yieldQty: r.yieldQty,
+        yieldUnit: r.yieldUnit,
+        bufferPct: r.bufferPct !== null ? r.bufferPct : defaultBufferPct,
+        notes: r.notes || '',
+        ingredients: r.ingredients.map((ing) => {
+          const baseObj = ing.type === 'base' ? parsedBases.bases.get(ing.key) : null;
+          return {
+            name: baseObj ? baseObj.baseName : ing.key,
+            qty: ing.qty,
+            unit: ing.unit,
+            isBase: ing.type === 'base',
+          };
+        }),
+      };
+    })
+    .sort((a, b) => a.productKey.localeCompare(b.productKey) || a.label.localeCompare(b.label));
+
+  return { bases, recipes, warnings };
+}
+
+function scaleCardIngredients(card, targetQty, { includeBuffer = false } = {}) {
+  if (!card || !Number.isFinite(card.yieldQty) || card.yieldQty <= 0) return [];
+  const safeTarget = Number(targetQty);
+  if (!Number.isFinite(safeTarget) || safeTarget <= 0) return [];
+  const bufFactor = includeBuffer ? 1 + (Number(card.bufferPct) || 0) / 100 : 1;
+  const multiplier = (safeTarget / card.yieldQty) * bufFactor;
+
+  return (card.ingredients || []).map((ing) => {
+    const scaled = roundKitchenQty(ing.qty * multiplier, ing.unit, { isShopping: false });
+    return {
+      name: ing.name,
+      qty: scaled,
+      unit: ing.unit,
+      displayQty: formatQtyDisplay(scaled, ing.unit),
+      isBase: Boolean(ing.isBase),
+    };
+  });
+}
+
 // === END BUNDLED lib/prep.mjs ===
 
 const SHEET_NAMES = {
